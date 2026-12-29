@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <title>Illustrative opening hours grouped by meaning</title>
+  <rect width="640" height="400" fill="#113a40"/>
+  <g fill="none" stroke-width="4">
+    <path stroke="#87ead3" d="M184 72C260 72 242 134 318 134M184 134H318M184 196C260 196 242 134 318 134M348 134C420 134 391 200 455 200"/>
+    <path stroke="#ffae8d" d="M184 270C248 270 260 300 318 300M184 330C248 330 260 300 318 300M348 300C420 300 391 200 455 200"/>
+  </g>
+  <g fill="#87ead3">
+    <circle cx="184" cy="72" r="8"/><circle cx="184" cy="134" r="8"/><circle cx="184" cy="196" r="8"/><circle cx="318" cy="134" r="48"/>
+  </g>
+  <g fill="#ffae8d">
+    <circle cx="184" cy="270" r="8"/><circle cx="184" cy="330" r="8"/><circle cx="318" cy="300" r="39"/>
+  </g>
+  <rect x="428" y="134" width="188" height="132" rx="18" fill="#fff7dd"/>
+  <g font-family="Arial,sans-serif" font-size="23" fill="#fff" text-anchor="end">
+    <text x="159" y="81">Ten a.m.</text><text x="159" y="143">10 a.m.</text><text x="159" y="205">From 10 a.m.</text>
+    <text x="159" y="279">Noon</text><text x="159" y="339">12 p.m.</text>
+  </g>
+  <g fill="#113a40" font-family="Arial,sans-serif" font-weight="bold" font-size="28" text-anchor="middle">
+    <text x="318" y="144">60%</text><text x="318" y="310">40%</text>
+    <text x="522" y="178" font-size="23" font-weight="normal">Entropy</text>
+    <text x="522" y="236" font-family="Georgia,serif" font-size="43">0.4182</text>
+  </g>
+</svg>

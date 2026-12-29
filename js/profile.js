@@ -2,29 +2,29 @@
   // Use project slugs for examples. Empty arrays display plain text.
   const groups = {
     'Programming': {
-      Python: ['sweet-creations', 'icu-mortality', 'dog-breed-classification'],
-      'C++': [], JavaScript: [], Swift: ['a2b'], SQL: ['sweet-creations'], 'HTML/CSS': []
+      Python: ['sweet-creations', 'icu-mortality', 'dog-breed-classification', 'rag-reliability', 'search-engine', 'instagram-clone'],
+      'C++': [], JavaScript: ['redpen', 'instagram-clone'], Swift: ['a2b'], SQL: ['sweet-creations', 'search-engine', 'instagram-clone'], 'HTML/CSS': ['instagram-clone']
     },
     'Software Engineering': {
-      React: [], SwiftUI: ['a2b'], PyQt5: ['sweet-creations'], 'Node.js': [], Flask: [], 'REST APIs': [],
-      SQLite: ['sweet-creations', 'a2b'], Supabase: [], Git: [], 'Office.js': []
+      React: ['legal-lens', 'instagram-clone'], SwiftUI: ['a2b'], PyQt5: ['sweet-creations'], 'Node.js': ['redpen', 'legal-lens'], Flask: ['search-engine', 'instagram-clone'], 'REST APIs': ['search-engine', 'instagram-clone'],
+      SQLite: ['sweet-creations', 'a2b', 'search-engine', 'instagram-clone'], Supabase: ['legal-lens'], Git: [], 'Office.js': ['redpen']
     },
     'AI & Data Science': {
       PyTorch: ['dog-breed-classification'], 'scikit-learn': ['icu-mortality'],
       Pandas: ['icu-mortality'], NumPy: ['icu-mortality', 'dog-breed-classification'],
       'Machine Learning': ['icu-mortality', 'dog-breed-classification'],
-      RAG: [], 'LLM APIs': [], 'Model Evaluation': ['icu-mortality', 'dog-breed-classification'],
-      Matplotlib: ['icu-mortality'], 'Data Visualization': ['creative']
+      RAG: ['rag-reliability'], 'LLM APIs': ['redpen', 'rag-reliability', 'legal-lens'], 'Model Evaluation': ['icu-mortality', 'dog-breed-classification', 'rag-reliability'],
+      Matplotlib: ['icu-mortality'], 'Data Visualization': ['creative', 'rag-reliability']
     },
     'Product & UX': {
       Figma: ['a2b', 'a2ventures', 'vibenote'], 'User Research': ['a2ventures', 'a2b'],
       Interviews: ['a2ventures', 'a2b', 'sweet-creations'], Wireframing: ['a2b', 'sweet-creations'],
       Prototyping: ['a2ventures', 'vibenote', 'a2b'], 'Usability Testing': ['a2ventures', 'a2b'],
-      'Interaction Design': ['vibenote', 'a2b', 'a2ventures'], 'Information Architecture': []
+      'Interaction Design': ['vibenote', 'a2b', 'a2ventures', 'redpen', 'legal-lens'], 'Information Architecture': ['legal-lens']
     },
     'AI Tools & Workflows': {
-      ChatGPT: [], Claude: [], 'OpenAI Codex': [], 'GitHub Copilot': [], Grok: [],
-      'Prompt Engineering': [], 'AI-assisted Development': [], 'Agentic Workflows': []
+      ChatGPT: [], Claude: ['redpen', 'rag-reliability'], 'OpenAI Codex': [], 'GitHub Copilot': [], Grok: [],
+      'Prompt Engineering': ['redpen', 'rag-reliability'], 'AI-assisted Development': [], 'Agentic Workflows': []
     },
     'Creative Tools': {
       'Adobe Illustrator': ['graphic-design'], Photoshop: ['graphic-design'], InDesign: ['graphic-design'],

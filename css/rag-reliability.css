@@ -1,0 +1,138 @@
+.case-study.rag {
+  --wash: color-mix(in srgb, var(--periwinkle) 18%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 5%, var(--bg));
+
+  & [hidden] { display:none!important }
+  & button { font:inherit; background:none; color:inherit; border:none; min-height:44px; cursor:pointer }
+  & button:disabled { opacity:.48; cursor:default }
+  & button:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  & .reading-modes button { padding-inline:1.2rem; font-size:.95rem }
+  & .reading-modes [aria-pressed=true] { background:var(--accent-soft); color:var(--accent) }
+  & .case-content { container-type:inline-size }
+  & #deep-dive section { margin-bottom:clamp(4rem,6vw,5rem) }
+  & #deep-dive h2 { font-size:clamp(1.85rem,2.75vw,2.4rem); margin:.5rem 0 1rem }
+  & article h3 { margin:2.5rem 0 1rem }
+  & article p:not(.section-label) { max-width:65ch; margin-bottom:1.25rem; line-height:1.65 }
+  & small, & figcaption { display:block; font-size:.875rem; line-height:1.45; color:var(--text-secondary) }
+  & figcaption { margin-top:.6rem }
+  & figure, & .experiment, & .routing, & .history, & .counts, & .formulas { margin:1.75rem 0; font-size:1rem }
+  & .zoom, & .zoom img { display:block; width:100%; cursor:zoom-in }
+  & .zoom img { border-radius:.4rem; box-shadow:var(--shadow-hover) }
+  & dialog { margin:auto; background:var(--bg); color:var(--text); border:none; padding:.6rem; border-radius:.6rem; max-width:96vw; max-height:96dvh }
+  & dialog::backdrop { background:#121014cf }
+  & dialog div { overflow:auto; max-height:80dvh; max-width:92vw }
+  & .close { display:block; margin-left:auto; padding-inline:1rem }
+  & .enlarge img { display:block; max-width:90vw; max-height:78dvh; cursor:zoom-in }
+  & img.actual { max-width:none; max-height:none; cursor:zoom-out }
+
+  --blue: light-dark(#3d5696,#adc1ff);
+  & .tone0 { --ink:var(--blue) }
+  & .tone1 { --ink:var(--accent) }
+  & .tone2 { --ink:light-dark(#22694e,#96e6c5) }
+  & .tone3 { --ink:light-dark(#906315,#f1cd78) }
+  & .tone4 { --ink:light-dark(#80549c,#dcb2f2) }
+  & .project small { margin-top:1rem }
+  & .hero, & .pipeline, & .experiment, & .temperature, & .example { background:var(--wash); padding:clamp(1.1rem,3vw,2rem); border-radius:1rem }
+  & .hero { margin:0 }
+  & svg { width:100%; display:block; font:500 17px var(--font-body); fill:var(--text) }
+  & svg path { fill:none; stroke:var(--ink); stroke-width:2 }
+  & svg circle { fill:var(--ink) }
+  & svg rect { fill:var(--surface); stroke:var(--ink) }
+  & .result { display:flex; justify-content:space-around; align-items:center; text-align:center; border-top:var(--rule); padding-top:1rem; margin-top:1.25rem; font-size:.9em }
+  & .result b, & .calculation b, & .counts dt { display:block; font:400 clamp(1.45rem,2.5vw,2rem)/1.3 var(--font-display); color:var(--accent) }
+  & .hero figcaption { text-align:center; margin-top:1rem }
+  & .split, & .routing > div, & .counts, & .formulas, & .calculation { display:grid; gap:1.25rem; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  & .split { grid-template-columns:1fr 1fr }
+  & .split b, & .counts b { display:block; font-weight:500; margin-bottom:.35rem }
+  & figure h3, & .split h3, & .routing h3 { margin:.5rem 0 .8rem }
+  & .notice { padding:1rem 0; border-block:var(--rule); margin:1rem 0; font-size:1.08em }
+  & .example b, & .pipeline b { color:var(--blue) }
+  & .example .split div:last-child b { color:var(--accent) }
+  & .history > div { border-top:2px solid var(--periwinkle); padding-top:1rem }
+  & .history p:last-child { margin-bottom:0 }
+  & code { font-size:.86em }
+  & .pipeline ol { list-style:none; margin:.65rem 0 1.5rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem }
+  & .pipeline li { background:var(--surface); border-radius:.5rem; padding:.8rem .4rem; align-content:center; position:relative; text-align:center }
+  & .pipeline li + li:before { content:"→"; position:absolute; right:100%; top:50%; transform:translateY(-50%); width:1.6rem }
+  & .pipeline .fork { text-align:center; color:var(--blue) }
+  & .pipeline .split, & .routing { text-align:center }
+  & .pipeline .split > div, & .routing > div > div { padding:1rem; position:relative }
+  & .pipeline .split > div { background:var(--surface); border-radius:.6rem }
+  & .pipeline .split, & .routing > div { position:relative; margin-top:2rem }
+  & .pipeline .split:before, & .routing > div:before { content:""; position:absolute; left:24%; right:24%; top:-1rem; border-top:1px solid var(--blue) }
+  & .routing > div:before { left:15.8%; right:15.8% }
+  & .pipeline .split > div:before, & .routing > div > div:before { content:""; position:absolute; left:50%; bottom:100%; height:1rem; border-left:1px solid var(--blue) }
+  & .pipeline span:after, & .pipeline .split b:after { content:"↓"; display:block; line-height:1.3; color:var(--blue) }
+  & .routing > div > div { border-radius:.55rem; background:var(--wash) }
+  & .routing .current { box-shadow:inset 0 0 0 2px var(--accent) }
+  & .current h3 { color:var(--accent) }
+  & .current h3:before { content:"✓ "; font:500 1rem var(--font-body) }
+  & .counts, & .formulas { padding:1.2rem 0; border-block:var(--rule) }
+  & .counts dt { letter-spacing:normal }
+  & .formulas { font:1.35rem Georgia,serif }
+  & .formulas small { font-family:var(--font-body); margin-bottom:.4rem }
+  & .choices { display:flex; gap:.5rem; margin:1.1rem 0 1.5rem }
+  & .choices button { flex:1; padding:.55rem .25rem; font-size:.9em; line-height:1.3; border-radius:.45rem; background:var(--surface) }
+  & .choices span { display:block; margin-top:.3rem; font-weight:500 }
+  & .choices button[aria-pressed=true] { background:var(--blue); color:var(--bg) }
+  & .choices button:hover { box-shadow:inset 0 0 0 1px var(--blue) }
+  & .legend, & .groups > div { display:grid; grid-template-columns:1fr 30%; align-items:center; gap:.75rem }
+  & .legend { color:var(--text-secondary); font-size:.875rem; margin-bottom:.45rem }
+  & .groups > div { margin-block:.4rem }
+  & .groups ul { display:grid; list-style:none; border-left:3px solid var(--ink); padding-left:1rem }
+  & .groups li { min-height:3.1rem; align-content:center; line-height:1.35 }
+  & .groups div div { background:color-mix(in srgb,var(--ink) 10%,var(--bg)); border-radius:.4rem; text-align:center; align-content:center; align-self:stretch; line-height:1.4 }
+  & .groups b { color:var(--ink); display:block }
+  & .groups span { font-size:.88em }
+  & .legend span:last-child { text-align:center }
+  & .distribution { display:flex; border-radius:.45rem; overflow:hidden; margin:1.25rem 0; text-align:center }
+  & .distribution span { background:var(--ink); color:var(--bg); padding-block:.32rem; font-size:.9em }
+  & .calculation { text-align:center; gap:.4rem }
+  & .calculation b { color:var(--text) }
+  & .audit { border-top:var(--rule); margin-top:1rem; padding-top:.5rem; display:flex; align-items:center; justify-content:space-between; font-size:.95em }
+  & .audit label { display:flex; gap:.6rem; align-items:center; min-height:44px; cursor:pointer }
+  & .audit input { accent-color:var(--accent); width:1.2rem; height:1.2rem; flex:none }
+  & .audit button { color:var(--accent); padding:0 .4rem; text-decoration:underline; text-underline-offset:.2rem }
+  & .decision { background:var(--surface); padding:.8rem; border-radius:.45rem; margin-top:.4rem }
+  & .decision b { color:var(--accent); margin-right:.6rem }
+  & .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  & .temperature .choices { max-width:26rem; margin:0 auto 1.5rem }
+  & .samples { display:flex; justify-content:space-evenly }
+  & .samples span { width:min(14cqw,4.3rem); aspect-ratio:1; border:1px solid var(--blue); border-radius:50%; display:grid; place-items:center; background:var(--surface); color:var(--blue) }
+  & .purpose { margin:1rem auto 0; max-width:54ch; min-height:3.2em }
+  & .temperature { text-align:center }
+  & .zoom img { height:auto }
+  @media(max-width:56rem) {
+    & .hero { width:min(100%,33rem); justify-self:center }
+  }
+  @media(max-width:35rem) {
+    & svg { font-size:20px }
+  }
+  @container(max-width:42rem) {
+    & .experiment .choices { display:grid; grid-template-columns:repeat(3,1fr); font-size:.95rem }
+    & .experiment .choices button:last-child { grid-column:span 2 }
+    & .pipeline ol { grid-template-columns:1fr; gap:1.4rem }
+    & .pipeline li + li:before { content:"↓"; right:50%; transform:translateX(50%); top:-1.45rem }
+    & .pipeline small { display:inline; margin-left:.4rem }
+    & .pipeline .split { gap:.45rem; font-size:.92rem }
+    & .pipeline .split > div { padding:.8rem .4rem }
+    & .routing > div, & .formulas, & .counts, & .history, & .example .split { grid-template-columns:1fr }
+    & .routing > div:before, & .routing > div > div:before { display:none }
+    & .routing > div { margin-top:1rem; gap:.65rem; text-align:left }
+    & .counts > div { display:flex; gap:1.2rem }
+    & .counts dt { width:2rem }
+    & .formulas div { display:flex; justify-content:space-between; align-items:center }
+    & .calculation small { min-height:3em; align-content:end }
+  }
+  @container(max-width:29rem) {
+    & .experiment { padding:.8rem; font-size:.93rem }
+    & .experiment .choices { grid-template-columns:repeat(2,1fr) }
+    & .groups li { min-height:4.35rem }
+    & .groups ul { padding-left:.6rem }
+    & .groups div div { font-size:.92em }
+    & .calculation b { font-size:1.18rem }
+    & .calculation small { font-size:.78rem }
+    & .decision { min-height:6.5em }
+    & .purpose { min-height:6.4em }
+  }
+}

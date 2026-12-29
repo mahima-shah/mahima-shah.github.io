@@ -70,7 +70,8 @@
 
   const pages = ['index', 'work', 'creative-work', 'about', 'a2b', 'sweet-creations',
     'a2ventures', 'vibenote', 'icu-mortality', 'dog-breed-classification',
-    'creative', 'graphic-design', 'zines', 'podcasts'];
+    'creative', 'graphic-design', 'zines', 'podcasts', 'redpen', 'rag-reliability',
+    'legal-lens', 'search-engine', 'instagram-clone', 'personal-prints'];
   const page = location.pathname === '/' ? 'index' :
     pages.find(slug => location.pathname === '/' + slug + '.html');
   if (!page) return;

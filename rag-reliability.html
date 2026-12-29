@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Reliability — Mahima Shah</title>
+  <link rel="canonical" href="https://mahimashah.xyz/rag-reliability.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Explore Mahima Shah’s experiments with semantic clustering, entropy and recovery when a retrieval system produces conflicting answers.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/rag-reliability.html">
+  <meta property="og:title" content="RAG Reliability — Mahima Shah">
+  <meta property="og:description" content="Explore Mahima Shah’s experiments with semantic clustering, entropy and recovery when a retrieval system produces conflicting answers.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Selected Projects — Mahima Shah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG Reliability — Mahima Shah">
+  <meta name="twitter:description" content="Explore Mahima Shah’s experiments with semantic clustering, entropy and recovery when a retrieval system produces conflicting answers.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta name="twitter:image:alt" content="Selected Projects — Mahima Shah">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script defer src="js/case-study.js"></script>
+  <link rel="stylesheet" href="css/rag-reliability.css">
+  <script defer src="js/rag-reliability.js"></script>
+  <link rel="stylesheet" href="css/case-header.css">
+</head>
+<body id="top">
+<main class="case-study wrap rag">
+  <header class="project">
+    <div class="case-intro">
+      <h1>RAG Reliability</h1>
+      <p class="tagline">Estimating uncertainty in retrieval-augmented generation</p>
+      <p class="description">During my software engineering internship, I built an experimental pipeline that asks Claude the same question several times. It compares what the answers mean to decide when to qualify a response or reconsider the evidence.</p>
+      <div class="resources"><a href="https://github.com/mahima-shah/semantic-entropy-rag">GitHub ↗</a></div>
+    </div>
+    <figure class="hero">
+      <svg viewBox="0 0 480 236" role="img" aria-label="Five fictional answers group into three votes for 10 am and two for noon.">
+        <text x="12" y="21">Five answers</text><text x="307" y="21">Two meanings</text>
+        <g class="tone0"><path d="M173 53 C240 53 230 93 298 93"/><circle cx="173" cy="53" r="5"/><text x="12" y="58">Ten a.m.</text></g>
+        <g class="tone0"><path d="M173 93 C240 93 230 93 298 93"/><circle cx="173" cy="93" r="5"/><text x="12" y="98">10 a.m.</text></g>
+        <g class="tone0"><path d="M173 133 C240 133 230 93 298 93"/><circle cx="173" cy="133" r="5"/><text x="12" y="138">From 10 a.m.</text></g>
+        <g class="tone1"><path d="M173 173 C240 173 230 193 298 193"/><circle cx="173" cy="173" r="5"/><text x="12" y="178">Noon</text></g>
+        <g class="tone1"><path d="M173 213 C240 213 230 193 298 193"/><circle cx="173" cy="213" r="5"/><text x="12" y="218">12 p.m.</text></g>
+        <g class="tone0"><rect x="296" y="67" width="172" height="52" rx="9"/><text x="312" y="99">10 a.m. · 60%</text></g>
+        <g class="tone1"><rect x="296" y="167" width="172" height="52" rx="9"/><text x="312" y="199">Noon · 40%</text></g>
+      </svg>
+      <div class="result"><div>Normalized entropy<b id="hero-score"></b></div><span>→</span><div>Score alone<b>Qualify</b></div></div>
+      <figcaption>Illustrative library hours. A contradiction flag would change this route to recovery.</figcaption>
+    </figure>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>Software Engineering Intern · RAG research</dd></div>
+      <div><dt>Context</dt><dd>Lexlegis.ai · Internship</dd></div>
+      <div><dt>Team</dt><dd>Unverified</dd></div>
+      <div><dt>Timeline</dt><dd>June–July 2026</dd></div>
+      <div><dt>Technologies</dt><dd>Python, Claude API, Sentence Transformers, ChromaDB, Streamlit</dd></div>
+      <div><dt>Status</dt><dd>Experimental research prototype</dd></div>
+    </dl>
+  </header>
+  <aside class="case-sidebar">
+    <a href="work.html">← Back to all projects</a>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      <div class="case-index"></div>
+      <select aria-label="On this page"></select>
+    </nav>
+  </aside>
+
+  <div class="case-content">
+    <div class="reading-modes" role="group" aria-label="Reading mode">
+      <button type="button" aria-controls="summary" aria-pressed="true">TL;DR · 1 min</button>
+      <button type="button" aria-controls="deep-dive" aria-pressed="false">Deep dive</button>
+    </div>
+
+    <article id="summary" aria-label="TL;DR">
+      <section id="overview" tabindex="-1">
+        <h2>What repeated answers reveal</h2>
+        <p>Retrieval-augmented generation (RAG) gives a model relevant passages to use when answering a question. The model can still overlook an exception or interpret the same passage differently each time.</p>
+        <p>I built a Python pipeline that retrieves the passages once and generates five answers by default. A second Claude prompt groups paraphrases together and flags material disagreements. I adapted the idea of semantic entropy to measure how the samples spread across meanings.</p>
+      </section>
+      <section id="try" tabindex="-1">
+        <h2>How disagreement changes the response</h2>
+        <p>Try five answers to a fictional question about library hours. The score rises as answers spread across more groups. A separate audit can trigger recovery even when all five agree.</p>
+        <div class="experiment"></div>
+        <p>When risk is low, the model writes a response using the largest group. At medium risk, it also explains uncertainty. At high risk, I ask it to reconsider competing answers against the passages. That extra generation can still be wrong.</p>
+      </section>
+      <section id="findings" tabindex="-1">
+        <h2>What the prototype measured</h2>
+        <p>I built logging for disagreement and recovery decisions on questions designed to be clear, ambiguous or impossible to answer from the evidence. I also built a separate check for changes across sampling temperatures.</p>
+        <p>The score measures consistency. If retrieval misses the right passage, five answers can agree on the same mistake. I’d need independently verified answers to evaluate accuracy or calibrate the thresholds.</p>
+      </section>
+    </article>
+    <article id="deep-dive" aria-label="Deep dive" hidden>
+      <section id="problem" tabindex="-1" data-label="Research problem">
+        <p class="section-label">01 · Research problem</p>
+        <h2>Different answers from the same evidence</h2>
+        <p>Retrieval gives a language model access to a document. The answer still depends on which details the model uses. I wanted to see whether repeated answers could expose interpretations that a single response would hide.</p>
+        <figure class="example">
+          <small>Fictional library notice</small>
+          <h3>When does the library open on Saturday?</h3>
+          <div class="notice">The library opens at 10 a.m. on Saturdays. The reading room opens at noon.</div>
+          <div class="split">
+            <div><b>Supported</b>“Visitors can enter at ten in the morning.”</div>
+            <div><b>Wrong room</b>“The library opens at noon.”</div>
+          </div>
+        </figure>
+        <p>Both times appear in the notice. The second answer borrows the reading room’s hours. Comparing words alone could miss that error while treating “ten in the morning” and “10 a.m.” as different answers. The useful comparison is between claims.</p>
+      </section>
+      <section id="evolution" tabindex="-1" data-label="Prototype evolution">
+        <p class="section-label">02 · Prototype evolution</p>
+        <h2>From pairwise checks to meaning clusters</h2>
+        <p>My first version compared every pair of three answers. That gave me three agreement decisions. Grouping the answers directly let me see how many distinct conclusions emerged and how much support each one had.</p>
+        <div class="split history">
+          <div><small>June 29 · 24ce877</small><h3>Pairwise agreement</h3>
+            <p>Generate three answers, compare each pair by meaning, assign a confidence label and use a follow-up prompt to encourage caution.</p></div>
+          <div><small>July 13 · 0b5a40d</small><h3>Adaptive generation</h3>
+            <p>Group repeated samples with an LLM judge, calculate normalized entropy, audit contradictions and choose one of three ways to generate the final response.</p></div>
+        </div>
+        <p>By July 17, I had added a separate temperature sensitivity test. The rest of this walkthrough follows that revision, <code>885dfbe</code>.</p>
+      </section>
+      <section id="pipeline" tabindex="-1" data-label="Architecture">
+        <p class="section-label">03 · Architecture</p>
+        <h2>Retrieving the evidence once</h2>
+        <p>To compare generations fairly, I kept the retrieved context fixed for each question. Otherwise, changing the passages between samples could introduce another reason for answers to differ.</p>
+        <figure class="pipeline">
+          <b>Document preparation</b>
+          <ol><li>Extract text<small>pypdf</small></li><li>Split passages<small>1,000 characters</small></li><li>Embed passages<small>MiniLM</small></li><li>Store vectors<small>ChromaDB</small></li></ol>
+          <b>At question time</b>
+          <ol><li>User question</li><li>Embed query<small>MiniLM</small></li><li>Retrieve top k<small>ChromaDB</small></li><li>Label sources<small>Shared context</small></li></ol>
+          <div class="fork">Same evidence for both tests</div>
+          <div class="split">
+            <div><b>Main decision</b><span>Sample Claude repeatedly</span><span>Judge and group meanings</span><span>Calculate entropy and assess risk</span><strong>Generate final response</strong></div>
+            <div><b>Optional diagnostic</b><span>Sample once per temperature</span><span>Judge changes in conclusions</span><strong>Report stability separately</strong></div>
+          </div>
+        </figure>
+        <p>In <code>retrieval.py</code>, I split text into 1,000-character passages with 150 characters of overlap to preserve context across boundaries. I used the Sentence Transformer <code>all-MiniLM-L6-v2</code> for both the passages and the question.</p>
+        <p>In <code>rag.py</code>, <code>retrieve_chunks</code> queries ChromaDB for four passages by default. The Streamlit controls allow three, four, five or six. I label the passages so the model can refer back to each source.</p>
+      </section>
+      <section id="clustering" tabindex="-1" data-label="Semantic entropy">
+        <p class="section-label">04 · Semantic entropy</p>
+        <h2>Measuring how answers split by meaning</h2>
+        <p>The app can sample three, five or seven responses at a fixed temperature, with five at 0.7 as the default. In <code>semantic_judge.py</code>, I asked Claude to group equivalent conclusions and separately flag disagreements that could change the answer.</p>
+        <p>The judge returns sample IDs. My code converts them to integers where possible, drops unknown IDs and gives each missing sample its own cluster. This prevents omissions from silently reducing the sample count, though the code doesn’t enforce unique membership across clusters.</p>
+        <div class="experiment"></div>
+        <h3>Calculating the score</h3>
+        <p>For a cluster containing <i>nᵢ</i> of the <i>N</i> sampled answers, I used the observed fraction as its probability. The calculation in <code>entropy.py</code> uses natural logarithms.</p>
+        <div class="formulas"><div><small>Cluster share</small>pᵢ = nᵢ / N</div><div><small>Shannon entropy</small>H = −∑ᵢ pᵢ ln(pᵢ)</div><div><small>Normalized entropy</small>H / ln(N)</div></div>
+        <p>With five samples, the widest possible split is five different meanings, each with probability ⅕. Its entropy is ln(5). Dividing by that maximum puts scores on a scale from zero to one. A single sample returns zero to avoid division by zero.</p>
+        <p>I adapted an existing research idea using empirical cluster frequencies. This approximation doesn’t weight each generated sequence by its model likelihood. A score of 0.42 doesn’t mean a 42% chance of hallucination.</p>
+      </section>
+      <section id="routing" tabindex="-1" data-label="Response strategies">
+        <p class="section-label">05 · Response strategies</p>
+        <h2>Choosing how to answer</h2>
+        <p>In <code>pipeline.py</code>, the score and the judge’s audit determine which prompt runs next. The highlighted branch follows the example above.</p>
+        <div class="routing">
+          <b>Normalized entropy + risk audit</b>
+          <div>
+            <div><small>Low · Hₙ ≤ 0.20</small><h3>Proceed</h3>Use the largest cluster and the evidence to write a consensus answer.</div>
+            <div><small>Medium · 0.20 &lt; Hₙ ≤ 0.50</small><h3>Qualify</h3>Use the dominant cluster and explicitly acknowledge unresolved uncertainty.</div>
+            <div><small>High · Hₙ &gt; 0.50 or override</small><h3>Recover</h3>Revisit competing claims, the audit and the retrieved evidence in a new prompt.</div>
+          </div>
+        </div>
+        <p>A material contradiction, a change in jurisdiction or a potentially unsupported claim overrides the score. Even unanimous answers could introduce a fact missing from the source. Variation in citations can affect the explanation without triggering recovery on its own.</p>
+        <p>The recovery prompt in <code>nudging.py</code> gives Claude another opportunity to use the evidence. It has no independent way to verify the final answer.</p>
+      </section>
+      <section id="temperature" tabindex="-1" data-label="Temperature sensitivity">
+        <p class="section-label">06 · Temperature sensitivity</p>
+        <h2>Separating two sources of variation</h2>
+        <p>Repeated sampling tells me how much answers vary under one setting. I also wanted to know whether the conclusion changed when I varied the sampling temperature. I reused the same question and evidence for this second experiment.</p>
+        <figure class="temperature">
+          <div class="choices" role="group" aria-label="Sampling setup"><button>Fixed temperature</button><button>Temperature sweep</button></div>
+          <div class="samples"></div>
+          <div class="purpose" aria-live="polite"></div>
+          <figcaption>Experiment settings only. Each circle represents one generation.</figcaption>
+        </figure>
+        <p>The sweep asks a judge to assess stability and describe any material changes. Its output stays separate from the entropy calculation and response decision. The settings alone tell us nothing about which temperature gives a more accurate answer.</p>
+      </section>
+      <section id="prototype" tabindex="-1" data-label="Streamlit prototype">
+        <p class="section-label">07 · Streamlit prototype</p>
+        <h2>Inspecting a run</h2>
+        <p>I built a Streamlit interface to enter a question, assign an evaluation category and inspect the response alongside its sources. The June version showed confidence and a second, more cautious answer.</p>
+        <figure>
+          <button class="zoom" aria-label="Expand June Streamlit interface"><img src="assets/projects/rag-reliability/june-interface.webp" alt="RAG Reliability Checker with an empty question field, category selector and Run button" width="3210" height="640"></button>
+          <figcaption>Original June 2026 prototype, before clustering and temperature testing. Browser and desktop controls cropped.</figcaption>
+        </figure>
+        <p>In July I added controls for retrieval depth, sample count and temperature. Expandable diagnostics let me inspect the generated samples, cluster assignments, contradiction audit and entropy calculation behind a decision.</p>
+      </section>
+      <section id="evaluation" tabindex="-1" data-label="Evaluation">
+        <p class="section-label">08 · Evaluation</p>
+        <h2>What the evaluation can establish</h2>
+        <p>I organized the questions by how much support the available evidence could provide. The current question bank contains 28 numbered prompts.</p>
+        <dl class="counts">
+          <div><dt>10</dt><dd><b>Easy</b>Clear support for an answer</dd></div>
+          <div><dt>10</dt><dd><b>Ambiguous</b>Conflicting or unclear evidence</dd></div>
+          <div><dt>8</dt><dd><b>Impossible</b>Insufficient evidence to answer</dd></div>
+        </dl>
+        <p>The README reports an evaluation of 27 questions. I can verify the inventory above, but I can’t establish which prompts were included in that run or whether all 28 were evaluated with the July pipeline.</p>
+        <p>I configured the app to log the sampling settings, cluster count, normalized entropy, risk level, contradiction flag and recovery decision. It also recorded temperature sensitivity and conclusion stability when enabled. These fields let me trace a decision without establishing whether the final answer was correct.</p>
+        <h3>Where the signal can fail</h3>
+        <p>A missed passage can mislead every sample. The judge can also merge competing conclusions or split equivalent answers. Either error changes the score before the routing rules run.</p>
+        <p>The thresholds were heuristics. With a small question bank and no verified independent labeling rubric or calibration results, I can’t report accuracy, recall or an improvement over a baseline. Repeated generation and judging also add API calls. I didn’t establish their cost or latency.</p>
+      </section>
+      <section id="reflection" tabindex="-1" data-label="Reflection">
+        <p class="section-label">09 · Reflection</p>
+        <h2>How I would test the next version</h2>
+        <p>Implementing the score forced me to decide what the application should do when answers disagree. The harder question was how to tell whether asking again helped. A recovery prompt can make an answer sound more cautious while leaving the same factual mistake intact.</p>
+        <p>I’d start by having independent reviewers label the evidence, acceptable answers and cases where the system should decline to answer. I’d compare their groupings with the judge’s, then calibrate the routing thresholds on a separate development set.</p>
+        <p>On held-out questions, I’d compare a single retrieval-grounded answer with consensus alone and with adaptive recovery. I’d measure correctness, appropriate refusals, latency and API cost together to see when the extra calls are worth making.</p>
+      </section>
+    </article>
+  </div>
+  <dialog aria-label="June Streamlit interface"><button class="close">Close ×</button><div><button class="enlarge" aria-label="Toggle actual size"><img alt="Original empty June question form"></button></div></dialog>
+</main>
+<footer id="contact" class="wrap"></footer>
+</body>
+</html>

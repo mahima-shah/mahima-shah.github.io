@@ -6,8 +6,6 @@ const projects = [
       "AI & Data",
       "Product Design"
     ],
-    "selected": true,
-    "featureOrder": 1,
     "summary": "Door-to-door navigation across campus.",
     "cover": {
       "layout": "screens",
@@ -28,7 +26,32 @@ const projects = [
       "Embedded AI",
       "User Research"
     ],
-    "image": "assets/projects/a2b/a2b-hero-screenshot.png"
+    "image": "assets/projects/a2b/a2b-hero-screenshot.png",
+    "selected": true,
+    "featureOrder": 1
+  },
+  {
+    "slug": "redpen",
+    "filters": [
+      "Engineering",
+      "AI & Data"
+    ],
+    "summary": "Legal drafting tools for Word.",
+    "cover": {
+      "layout": "window"
+    },
+    "title": "Redpen",
+    "category": "Full Stack Engineering",
+    "description": "A Word add-in bringing AI-powered review, rewriting, simplification, and templating into a lawyer's live document, built around an independent suggested-changes engine that separates \"the AI thinks this should change\" from \"the document changes.\"",
+    "tags": [
+      "Office.js",
+      "Node.js",
+      "Claude API",
+      "Express"
+    ],
+    "image": "assets/projects/redpen/redpen-review-findings-list.png",
+    "selected": true,
+    "featureOrder": 2
   },
   {
     "slug": "sweet-creations",
@@ -53,12 +76,52 @@ const projects = [
     }
   },
   {
+    "slug": "rag-reliability",
+    "title": "RAG Reliability",
+    "filters": [
+      "AI & Data",
+      "Engineering"
+    ],
+    "summary": "Investigating uncertainty and reliability in AI-generated responses.",
+    "tags": [
+      "Python",
+      "Claude API",
+      "ChromaDB",
+      "Sentence Transformers"
+    ],
+    "cover": {
+      "layout": "artwork",
+      "images": [
+        "assets/projects/rag-reliability/clusters.svg"
+      ]
+    }
+  },
+  {
+    "slug": "legal-lens",
+    "title": "Legal Lens",
+    "filters": [
+      "Engineering",
+      "Product Design"
+    ],
+    "summary": "AI-powered legal news discovery and summarization",
+    "tags": [
+      "React",
+      "Supabase",
+      "Gemini API"
+    ],
+    "cover": {
+      "layout": "news",
+      "images": [
+        "assets/projects/legal-lens/home.webp",
+        "assets/projects/legal-lens/reader.webp"
+      ]
+    }
+  },
+  {
     "slug": "a2ventures",
     "filters": [
       "Product Design"
     ],
-    "selected": true,
-    "featureOrder": 3,
     "summary": "A new Ann Arbor spot each week.",
     "cover": {
       "layout": "explore",
@@ -74,6 +137,28 @@ const projects = [
       "UX Research",
       "Figma",
       "Mobile Design"
+    ]
+  },
+  {
+    "slug": "search-engine",
+    "filters": [
+      "Engineering"
+    ],
+    "summary": "Search across 28,000 Wikipedia pages.",
+    "cover": {
+      "layout": "wordmark",
+      "mark": "28K+",
+      "caption": "Wikipedia pages",
+      "tone": "search"
+    },
+    "title": "Search Engine",
+    "category": "Systems Engineering",
+    "description": "Explore a University of Michigan search engine project using MapReduce, a segmented inverted index, tf-idf and PageRank to search Wikipedia.",
+    "tags": [
+      "Python",
+      "MapReduce",
+      "Flask",
+      "REST API"
     ]
   },
   {
@@ -97,8 +182,6 @@ const projects = [
   },
   {
     "slug": "icu-mortality",
-    "selected": true,
-    "featureOrder": 2,
     "filters": [
       "AI & Data"
     ],
@@ -115,7 +198,9 @@ const projects = [
       "scikit-learn",
       "Feature Engineering",
       "Kernel Methods"
-    ]
+    ],
+    "selected": true,
+    "featureOrder": 3
   },
   {
     "slug": "dog-breed-classification",
@@ -136,6 +221,28 @@ const projects = [
       "CNNs",
       "Transfer Learning",
       "Vision Transformers"
+    ]
+  },
+  {
+    "slug": "instagram-clone",
+    "filters": [
+      "Engineering"
+    ],
+    "summary": "A photo feed with likes and comments.",
+    "cover": {
+      "layout": "symbol",
+      "caption": "Insta485",
+      "tone": "photo"
+    },
+    "image": "assets/projects/instagram-clone/camera.svg",
+    "title": "Instagram Clone",
+    "category": "Full Stack Engineering",
+    "description": "Explore Insta485, a University of Michigan photo-sharing project built with React, Flask, SQLite and a REST API for posts, likes and comments.",
+    "tags": [
+      "React",
+      "Flask",
+      "REST API",
+      "AWS"
     ]
   },
   {
@@ -163,8 +270,6 @@ const projects = [
       "Editorial Design",
       "Zine Making"
     ],
-    "selected": true,
-    "featureOrder": 4,
     "summary": "Three handmade zines to flip through.",
     "cover": {
       "layout": "print",
@@ -181,7 +286,9 @@ const projects = [
       "Storytelling"
     ],
     "creative": true,
-    "image": "assets/creative/zines/perzine1.jpg"
+    "image": "assets/creative/zines/perzine1.jpg",
+    "selected": true,
+    "featureOrder": 4
   },
   {
     "slug": "graphic-design",
@@ -224,6 +331,24 @@ const projects = [
         "assets/creative/podcasts/episode3.webp"
       ]
     }
+  },
+  {
+    "slug": "personal-prints",
+    "title": "Personal Prints",
+    "summary": "Album-inspired artwork, portraits and personal memories reimagined as posters.",
+    "tags": [
+      "Digital Art",
+      "Photo Editing",
+      "Poster Design"
+    ],
+    "creative": true,
+    "cover": {
+      "layout": "type",
+      "tone": "butter",
+      "caption": "In progress"
+    },
+    "prints": [],
+    "inProgress": true
   }
 ];
 
@@ -268,7 +393,7 @@ function galleryCard(project) {
   }
   const name = document.createElement(collection === 'selected' ? 'h3' : 'h2');
   name.textContent = project.title;
-
+  if (project.inProgress || project.draft) name.setAttribute('aria-label', project.title + ' — in progress');
   const summary = document.createElement('p');
   summary.textContent = project.summary || project.category;
   const skills = document.createElement('small');

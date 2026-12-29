@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redpen — Mahima Shah</title>
+  <link rel="canonical" href="https://mahimashah.xyz/redpen.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Explore how Mahima Shah designed a Microsoft Word add-in for contract review, suggested edits and reusable templates during her Lexlegis.ai internship.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/redpen.html">
+  <meta property="og:title" content="Redpen — Mahima Shah">
+  <meta property="og:description" content="Explore how Mahima Shah designed a Microsoft Word add-in for contract review, suggested edits and reusable templates during her Lexlegis.ai internship.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Selected Projects — Mahima Shah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redpen — Mahima Shah">
+  <meta name="twitter:description" content="Explore how Mahima Shah designed a Microsoft Word add-in for contract review, suggested edits and reusable templates during her Lexlegis.ai internship.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta name="twitter:image:alt" content="Selected Projects — Mahima Shah">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script defer src="js/case-study.js"></script>
+  <script defer src="js/redpen.js"></script>
+  <link rel="stylesheet" href="css/redpen.css">
+  <link rel="stylesheet" href="css/case-header.css">
+</head>
+<body id="top">
+<main class="case-study wrap redpen">
+  <header class="project">
+    <div class="case-intro">
+      <h1>Redpen</h1>
+      <p class="tagline">AI-assisted contract review and drafting in Microsoft Word.</p>
+      <p class="description">During my Lexlegis.ai internship, I designed and built a Word add-in that lets lawyers review a clause, compare a proposed revision and decide whether to apply it to the open document.</p>
+    </div>
+    <figure class="cover">
+      <div class="spread">
+        <div class="paper">
+          <small>Sample agreement</small>
+          <h3>Design services</h3>
+          <b>3. Deliverables</b>
+          <p>The studio will deliver the final artwork in digital form.</p>
+          <b>4. Payment</b>
+          <p><mark>The client will pay each invoice promptly.</mark></p>
+        </div>
+        <div class="pane">
+          <img src="assets/projects/redpen/redpen-ai-declines.png" width="1000" height="322" alt="Changes pane with Pending and History tabs">
+          <div class="proposal">
+            <b>Payment deadline</b>
+            <del>The client will pay each invoice promptly.</del>
+            <ins>The client will pay each invoice within 30 days of receipt.</ins>
+          </div>
+          <img src="assets/projects/redpen/redpen-suggested-change-accept.png" width="760" height="94" alt="Accept, Reject and Copy actions">
+        </div>
+      </div>
+      <figcaption>Prototype controls with a fictional agreement and revision.</figcaption>
+    </figure>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>Software Developer &amp; Product Designer</dd></div>
+      <div><dt>Context</dt><dd>Lexlegis.ai · Internship</dd></div>
+      <div><dt>Team</dt><dd>Solo</dd></div>
+      <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+      <div><dt>Technologies</dt><dd>JavaScript, Office.js, Node.js, Express, Claude API</dd></div>
+      <div><dt>Status</dt><dd>Functional prototype</dd></div>
+    </dl>
+  </header>
+
+  <aside class="case-sidebar">
+    <a href="work.html">← Back to all projects</a>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      <div class="case-index"></div>
+      <select aria-label="On this page"></select>
+    </nav>
+  </aside>
+
+  <div class="case-content">
+    <div class="reading-modes" role="group" aria-label="Reading mode">
+      <button type="button" aria-controls="summary" aria-pressed="true">TL;DR · 1 min</button>
+      <button type="button" aria-controls="deep-dive" aria-pressed="false">Deep dive</button>
+    </div>
+
+    <article id="summary" aria-label="TL;DR">
+      <section id="summary-overview" tabindex="-1">
+        <h2>Overview</h2>
+        <p>Reviewing a contract in a separate AI tool means copying text out of Word, explaining the context and finding the right passage again. If the lawyer keeps editing while the model responds, the original clause may have changed.</p>
+      </section>
+      <section id="contribution" tabindex="-1">
+        <h2>My contribution</h2>
+        <p>I independently designed and developed Redpen, a Word add-in prototype. I built the task pane, connected it to Claude through an Express server and wrote the Office.js code that reads and edits the document.</p>
+      </section>
+      <section id="decision" tabindex="-1">
+        <h2>Key decisions</h2>
+        <ul>
+          <li><strong>Keep revisions pending.</strong> A review finding explains an issue. The lawyer can request a revision, compare it with the original and accept or reject it.</li>
+          <li><strong>Check the live document.</strong> On acceptance, the add-in searches for the source text again. It records acceptance only after Word completes the replacement.</li>
+          <li><strong>Reuse agreements.</strong> Lawyers can turn selected values into template fields, keep their own entries during autofill and update individual values later.</li>
+        </ul>
+      </section>
+      <section id="outcome" tabindex="-1">
+        <h2>Outcome</h2>
+        <p>I demonstrated the prototype to the company’s lawyers and founder. The engineering team had access to my codebase and used the work to inform subsequent production development.</p>
+      </section>
+    </article>
+
+    <article id="deep-dive" aria-label="Deep dive" hidden>
+      <section id="overview" data-label="Working in Word" tabindex="-1">
+        <p class="section-label">01 &nbsp; Working in Word</p>
+        <h2>Reviewing a live document</h2>
+        <p>A lawyer selects a payment clause and asks for a clearer deadline. While the model drafts a revision, the lawyer moves to another section. Replacing the current selection would put the new language in the wrong place.</p>
+        <p>I designed Redpen around that delay. The task pane keeps the source passage beside a proposed edit so the lawyer can review it later. The add-in checks the live document again when the lawyer accepts the revision.</p>
+        <p class="note">Redpen is the portfolio name for my internship prototype. The examples below use fictional text and cropped interface controls to keep test documents private.</p>
+      </section>
+
+      <section id="features" data-label="Product workflows" tabindex="-1">
+        <p class="section-label">02 &nbsp; Interaction design</p>
+        <h2>Five workflows in one task pane</h2>
+        <p>Word leaves a narrow column for the add-in. I put the controls for each task next to its result. A summary needs a length setting and an insertion action. A rewrite needs drafting instructions and a choice of where to put the new text.</p>
+        <p>The four text tools use the current selection when available. Without a selection, they send the document body. Template scanning and autofill use the whole body even when text is selected.</p>
+        <div class="explorer exp-block" id="feature-tabs">
+          <div class="choices" role="group" aria-label="Word workflow">
+            <button aria-pressed="true" class="exp-tab" aria-controls="panel-summarize">Summarize</button>
+            <button aria-pressed="false" class="exp-tab" aria-controls="panel-rewrite">Rewrite</button>
+            <button aria-pressed="false" class="exp-tab" aria-controls="panel-simplify">Simplify</button>
+            <button aria-pressed="false" class="exp-tab" aria-controls="panel-review">Review</button>
+            <button aria-pressed="false" class="exp-tab" aria-controls="panel-templates">Templates</button>
+          </div>
+          <div id="panel-summarize" class="workflow exp-panel">
+            <div><h3>Read the main terms</h3><p>Choose a short, medium or detailed summary. Claude returns an overview, key points and potential risks. The lawyer can copy the result or insert it into Word.</p></div>
+            <div class="sample"><small>Example summary</small><p>The client pays for digital artwork after receiving an invoice.</p><strong>Potential risk</strong><p>The agreement gives no specific payment deadline.</p>
+              <img src="assets/projects/redpen/redpen-summarize-panel.png" alt="Copy or insert the summary into Word"></div>
+          </div>
+          <div id="panel-rewrite" class="workflow exp-panel" hidden>
+            <div><h3>Revise a passage</h3><p>Start with one of six editable presets or write an instruction. Claude returns replacement wording. The lawyer can copy it, replace the current selection or insert it below the source for comparison.</p></div>
+            <div class="sample"><small>Example rewrite</small><p>“Make the delivery clause more concise.”</p><strong>Result</strong><p>The studio will deliver the artwork digitally.</p>
+              <img src="assets/projects/redpen/redpen-rewrite-panel.png" alt="Editable rewrite presets and instruction field"></div>
+          </div>
+          <div id="panel-simplify" class="workflow exp-panel" hidden>
+            <div><h3>Explain a clause</h3><p>Choose an audience and tone. The prompt asks Claude to explain the practical effect of the language. A lawyer can share the explanation with a colleague while leaving the contract intact.</p></div>
+            <div class="sample"><small>Example for a sales team</small><p>The agreement promises digital files. If the client expects printed copies, confirm that separately before quoting a price.</p>
+              <img src="assets/projects/redpen/redpen-simplify-panel.png" alt="Audience and tone settings in Simplify"></div>
+          </div>
+          <div id="panel-review" class="workflow exp-panel" hidden>
+            <div><h3>Investigate a finding</h3><p>Pick a review focus and optionally include a playbook. Claude returns findings with severity, reasoning and recommendations. Expand a finding to jump to its source, request a revision or ignore it.</p></div>
+            <div class="sample"><img src="assets/projects/redpen/redpen-review-findings-list.png" alt="General review results grouped by issue with severity labels"><img src="assets/projects/redpen/redpen-review-finding-detail.png" alt="Jump to Clause, Suggest Revision and Ignore actions"></div>
+          </div>
+          <div id="panel-templates" class="workflow exp-panel" hidden>
+            <div><h3>Reuse the document</h3><p>Scan an agreement for values that might change next time. Review the detected fields, add missed selections and save a template. Later, type values or request suggestions before filling the document.</p></div>
+            <div class="sample"><img src="assets/projects/redpen/redpen-templates-scan.png" alt="Scan or add a selected value manually"><img src="assets/projects/redpen/redpen-templates-fill.png" alt="Fill mode detects placeholders in the current document"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="review" data-label="Review &amp; playbooks" tabindex="-1">
+        <p class="section-label">03 &nbsp; Clause review</p>
+        <h2>Linking findings to clauses</h2>
+        <p>I gave reviewers six ways to examine an agreement. They could run a general review or focus on legal risk, missing clauses, ambiguity, inconsistencies or business risk. Each finding includes a source excerpt so the lawyer can read the surrounding text in Word.</p>
+        <figure class="finding">
+          <div>
+            <small>Example clause · §4</small>
+            <blockquote>The client will pay each invoice <mark>promptly</mark>.</blockquote>
+            <img src="assets/projects/redpen/redpen-suggested-change-draft.png" alt="General Review and optional Use Playbook checkbox">
+          </div>
+          <dl>
+            <div><dt>Finding · Medium</dt><dd>Unclear payment deadline</dd></div>
+            <div><dt>Explanation</dt><dd>“Promptly” gives neither party a date to work from.</dd></div>
+            <div><dt>Example playbook rule</dt><dd>State the number of days from receipt of the invoice.</dd></div>
+            <div><dt>Recommendation</dt><dd>Confirm a payment period and specify when it starts.</dd></div>
+          </dl>
+        </figure>
+        <p>I included 20 example rules across five predefined playbooks covering vendor, nondisclosure, employment, procurement and software subscription agreements. When the model returned a recognized rule title, the server used the stored requirement so the lawyer could compare the actual rule with the model’s assessment.</p>
+        <p>An unfamiliar title could still leave model-generated wording in the finding. A lawyer needed to check the recommendation. Review supported these built-in playbooks, while the separate screen for managing playbooks was a mock-up.</p>
+      </section>
+
+      <section id="suggested-changes" data-label="Suggested changes" tabindex="-1">
+        <p class="section-label">04 &nbsp; Suggested changes</p>
+        <h2>Reviewing proposed edits</h2>
+        <p>I first put revision controls inside each finding. That meant returning to the original finding to act on a suggestion. I added a Changes workspace so a lawyer could collect several proposed revisions, work through them in one place and revisit previous decisions.</p>
+        <p>Requesting a revision sends the passage, issue, recommendation and applicable rule to a separate drafting endpoint. I stored the original text, proposed wording, reason and source together in a pending entry. The document stays unchanged.</p>
+        <div class="demo" id="revision-demo">
+          <div class="bar" id="diff-demo"><strong>Browser simulation · Suggested change</strong><button data-reset>Reset</button></div>
+          <p class="note">Try accepting or rejecting the proposal. To test a missing match, edit or delete the source first. This example runs entirely in the browser without Word or Claude.</p>
+          <div class="workspace">
+            <div class="paper">
+              <small>Document · Design services</small>
+              <h3>4. Payment</h3>
+              <p id="live-clause">The client will pay each invoice promptly.</p>
+              <h3>5. Delivery</h3>
+              <p>The studio will deliver digital files.</p>
+              <div class="actions"><button id="edit-source">Edit source</button><button id="delete-source">Delete source</button></div>
+            </div>
+            <div class="proposal">
+              <small id="diff-status">Pending</small>
+              <h3>Unclear payment deadline</h3>
+              <del id="original">The client will pay each invoice promptly.</del>
+              <ins id="replacement">The client will pay each invoice within 30 days of receipt.</ins>
+              <div class="actions"><button class="primary" id="accept">Accept</button><button id="reject">Reject</button></div>
+            </div>
+          </div>
+          <p class="feedback" role="status">The proposal is pending. The document still contains the original clause.</p>
+          <div class="history"><strong>Session history</strong><span>No decisions yet.</span></div>
+        </div>
+        <p>Acceptance replaces the matching range directly. Rejection updates the queue without writing to Word. The red and green comparison belongs to the add-in. I didn’t implement native Word Track Changes.</p>
+        <div class="history-shots">
+          <img src="assets/projects/redpen/redpen-change-applied.png" alt="Word task pane after all three suggestions were reviewed">
+          <figure><img src="assets/projects/redpen/history.png" alt="History tab showing three decisions"><figcaption>The prototype kept decisions and timestamps in task-pane memory. Closing the session cleared that history.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="editing-pipeline" data-label="Word synchronization" tabindex="-1">
+        <p class="section-label">05 &nbsp; Word synchronization</p>
+        <h2>Finding the passage again</h2>
+        <p>I kept the text that identified a passage instead of relying on the cursor to stay in place. Word’s JavaScript API queues operations, so the add-in needs to wait for Word before it can inspect search results or report a successful edit.</p>
+        <ol class="sequence">
+          <li><strong>Capture</strong>Read the selection or document body. Keep the finding’s source excerpt.</li>
+          <li><strong>Locate</strong>On Accept, search the live body for that text and load the matching ranges.</li>
+          <li><strong>Synchronize</strong>Await <code>context.sync()</code>. If a match exists, replace it, select the result and sync again.</li>
+          <li><strong>Record</strong>Only after Word completes the operation, mark the entry accepted and timestamp it.</li>
+        </ol>
+        <p>If the source disappeared, the suggestion stayed pending. Jump to Clause could try a shorter excerpt to help the lawyer navigate. Acceptance used the stored text without that fallback.</p>
+        <p>Text matching has limits. Review excerpts were capped at 300 characters, and acceptance used the first case-insensitive match. Repeated clauses could lead to the wrong occurrence, and an excerpt might cover only part of a longer clause.</p>
+        <h3 id="challenges">Where each action writes</h3>
+        <dl class="rows">
+          <div><dt>Review · Accept</dt><dd>Find the stored excerpt again. Stop if it’s missing.</dd></div>
+          <div><dt>Rewrite · Replace</dt><dd>Replace the selection active at the moment of the click.</dd></div>
+          <div><dt>Insert below or add summary</dt><dd>Try the original selection as an anchor, then fall back to the current selection.</dd></div>
+          <div><dt>Fill template</dt><dd>Search for the token or its last known value. Update matching occurrences.</dd></div>
+        </dl>
+        <p class="note">In my latest local version, I separated lookup, replacement and History updates into helpers and changed History navigation to search for the accepted wording. I can’t confirm which of those refinements were in the internal demo.</p>
+      </section>
+
+      <section id="templates" data-label="Reusable templates" tabindex="-1">
+        <p class="section-label">06 &nbsp; Document automation</p>
+        <h2>Updating filled templates</h2>
+        <p>A reusable agreement might contain a client name in several places. The first time a lawyer fills the document, each placeholder becomes a name. The next time, searching for the original placeholder won’t find anything.</p>
+        <h3>Creating the fields</h3>
+        <p>I combined regular expressions for predictable patterns such as dates and email addresses with a Claude request for contextual values such as company names. If the AI request failed, the pattern matches were still available.</p>
+        <ol class="sequence">
+          <li><strong>Detect</strong>Scan the document with both methods.</li>
+          <li><strong>Merge</strong>Combine identical text and type pairs. Number repeated labels.</li>
+          <li><strong>Confirm</strong>Show candidates in document order. Let the lawyer rename, remove or add fields.</li>
+          <li><strong>Save</strong>Replace confirmed values with tokens and save the template locally as JSON.</li>
+        </ol>
+        <p>Fill mode first checks the open document for tokens. If it finds none, the lawyer can choose a saved template. The add-in warns before replacing the contents of a nonempty document.</p>
+        <div class="demo" id="fill-demo">
+          <div class="bar"><strong>Browser simulation · Template fill</strong><button data-reset>Reset</button></div>
+          <p class="note">Use fictional values only. Try autofill with the client name already entered, apply the fields, then change one value and apply again. Suggestions are fixed examples. Nothing is sent or saved.</p>
+          <div class="workspace">
+            <form autocomplete="off">
+              <label>Client name<input name="client" value="Birch Studio" maxlength="48" placeholder="Client name"></label>
+              <label>Project<input name="project" maxlength="48" placeholder="Project name"></label>
+              <label>Delivery date<input name="date" maxlength="32" placeholder="Date"></label>
+              <div class="actions"><button type="button" id="autofill">Autofill blanks</button><button class="primary">Apply fields</button></div>
+            </form>
+            <div class="paper">
+              <small>Document preview</small>
+              <h3>Work order</h3>
+              <p>The studio will prepare <mark data-field="project">{{PROJECT}}</mark> for <mark data-field="client">{{CLIENT}}</mark>.</p>
+              <p>Delivery to <mark data-field="client">{{CLIENT}}</mark> is due on <mark data-field="date">{{DATE}}</mark>.</p>
+            </div>
+          </div>
+          <p class="feedback" role="status">The client name is in the form. The document still contains placeholders.</p>
+          <div id="updates"></div>
+        </div>
+        <h3>Tracking previous values</h3>
+        <p>Autofill uses the document body for context and keeps nonempty form entries. Applying the form is a separate action. I stored a mapping from each label to its last inserted value in Word document settings. On the next update, I skipped unchanged fields and searched for the previous value of each edited field.</p>
+        <p>This avoided rebuilding the document for a small correction. It also introduced a trade-off. A matching name elsewhere could change unintentionally, while a manually edited value might no longer match. The demo uses fixed fields to illustrate the update sequence.</p>
+        <p>The local JSON store made templates easy to reuse on one machine. I saved plain text to keep requests small, so generating a fresh document couldn’t preserve all of the original formatting.</p>
+      </section>
+
+      <section id="architecture" data-label="Architecture &amp; AI" tabindex="-1">
+        <p class="section-label">07 &nbsp; Architecture</p>
+        <h2>Handling AI responses</h2>
+        <p>I built the task pane in JavaScript and ran an Express server locally over HTTPS. The server prepared the prompts and handled Claude requests. The task pane decided what to display and which Word operation to run after a user action.</p>
+        <figure class="architecture" id="stack">
+          <div class="flow">
+            <div><small>Word · Office.js</small><strong>Live document</strong>Read selections and update ranges.</div>
+            <span>Passages →<br>← Edits</span>
+            <div><small>Task pane</small><strong>Interface and state</strong>Hold findings, forms and pending edits.</div>
+            <span>Requests →<br>← Results</span>
+            <div><small>Node.js · Express</small><strong>Local server</strong>Build prompts and parse replies.</div>
+          </div>
+          <svg class="wires" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12 0V10 M86 0V5H50V10 M86 5V10" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="branches">
+            <div><strong>Word settings</strong>Template ID and last inserted field values</div>
+            <div><strong>Claude API</strong>Seven AI operations via Express</div>
+            <div><strong>Local JSON</strong>Three template operations via Express</div>
+          </div>
+          <figcaption>Word stores field state with the file. The server calls Claude for language tasks and reads or writes templates separately.</figcaption>
+        </figure>
+        <p>The seven AI operations covered summarizing, rewriting, simplifying, reviewing, drafting a revision, detecting placeholders and suggesting field values. Three more routes saved, listed and retrieved templates. Although the server ran locally, it sent the selected passage or the full document body to Claude for analysis.</p>
+        <h3>Response checks by workflow</h3>
+        <dl class="rows">
+          <div><dt>Review</dt><dd>I requested structured findings and normalized severity and source fields. Unparseable JSON produced an error. A valid object missing its findings array could still look like a clean review.</dd></div>
+          <div><dt>Suggested revisions</dt><dd>The prompt asked for a revision limited to one passage and an explanation if the excerpt was incomplete. Empty replacements couldn’t be applied. A parsing failure could still surface raw text as a proposal.</dd></div>
+          <div><dt>Summary</dt><dd>I filtered key points and risks to text entries. If parsing failed, the interface could show the raw response as the summary.</dd></div>
+          <div><dt>Rewrite and Simplify</dt><dd>Both returned text. The prompts asked for different things, replacement wording or an explanation tailored to an audience.</dd></div>
+          <div><dt>Template fields</dt><dd>Detection kept pattern matches if the AI pass failed. Autofill checked known labels for string values and could leave fields blank after a parsing error.</dd></div>
+        </dl>
+        <p>These checks helped the interface handle incomplete responses. They couldn’t verify that a revision preserved the intended legal meaning. The lawyer still needed to compare it with the source.</p>
+      </section>
+
+      <section id="reflection" data-label="Outcome &amp; reflection" tabindex="-1">
+        <p class="section-label">08 &nbsp; Outcome</p>
+        <h2>Prototype demo and handoff</h2>
+        <p>I independently designed and developed the functional prototype and demonstrated it to Lexlegis.ai’s lawyers and founder. The engineering team had access to my codebase and used my work to inform the production version they developed afterward.</p>
+        <p>The five workflows were functional in Word. Other interface concepts, including proofreading, translation and anonymization, used mock responses.</p>
+        <h3>What I learned</h3>
+        <p>Moving the cursor meant different things in different workflows. For a direct rewrite, the user might deliberately select a new target. For a pending review, I wanted the proposal to stay attached to the earlier clause. I learned to specify the target of each action and what to do if it disappears.</p>
+        <p>My next priority would be to handle repeated clauses explicitly. If several passages match, I’d show their surrounding text and ask the lawyer to choose before replacing anything.</p>
+      </section>
+    </article>
+    <a class="next-project" href="a2b.html">Next project · A2B →</a>
+  </div>
+</main>
+<footer id="contact" class="wrap"></footer>
+</body>
+</html>

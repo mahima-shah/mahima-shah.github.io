@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Lens — Mahima Shah</title>
+  <link rel="canonical" href="https://mahimashah.xyz/legal-lens.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Explore Mahima Shah’s legal news prototype, from filtering and saving articles to AI summaries and editorial review, demonstrated with fictional stories.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/legal-lens.html">
+  <meta property="og:title" content="Legal Lens — Mahima Shah">
+  <meta property="og:description" content="Explore Mahima Shah’s legal news prototype, from filtering and saving articles to AI summaries and editorial review, demonstrated with fictional stories.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Selected Projects — Mahima Shah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Legal Lens — Mahima Shah">
+  <meta name="twitter:description" content="Explore Mahima Shah’s legal news prototype, from filtering and saving articles to AI summaries and editorial review, demonstrated with fictional stories.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/work.jpg">
+  <meta name="twitter:image:alt" content="Selected Projects — Mahima Shah">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script defer src="js/case-study.js"></script>
+  <link rel="stylesheet" href="css/legal-lens.css">
+  <script defer src="js/legal-lens.js"></script>
+  <link rel="stylesheet" href="css/case-header.css">
+</head>
+<body id="top">
+<main class="case-study wrap legal-lens">
+  <header class="project">
+    <div class="case-intro">
+      <h1>Legal Lens</h1>
+      <p class="tagline">AI-powered legal news discovery and summarization</p>
+      <p class="description">During my software engineering internship at Lexlegis.ai, I led the design and development of a mobile reading prototype. I also built the first version of the pipeline that turned publisher feeds into short legal updates.</p>
+      <div class="resources"><a href="https://github.com/mahima-shah/LexNews">GitHub ↗</a></div>
+      <small>Legal Lens is the portfolio name for this internship prototype.</small>
+    </div>
+    <figure class="hero">
+      <div><button class="zoom" aria-label="Expand Home feed with category and court filters"><img src="assets/projects/legal-lens/home.webp" width="780" height="1688" alt="Home feed with category and court filters"></button><button class="zoom" aria-label="Expand Article reader with a short summary and source section"><img src="assets/projects/legal-lens/reader.webp" width="780" height="1688" alt="Article reader with a short summary and source section"></button><button class="zoom" aria-label="Expand Search results with highlighted matches"><img src="assets/projects/legal-lens/search.webp" width="780" height="1688" alt="Search results with highlighted matches"></button></div>
+      <figcaption>Original interface recovered in 2026 with fictional articles and a demo account. Select any screen to enlarge it.</figcaption>
+    </figure>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>Primary Developer &amp; Product Designer</dd></div>
+      <div><dt>Context</dt><dd>Lexlegis.ai · Internship</dd></div>
+      <div><dt>Team</dt><dd>2 people</dd></div>
+      <div><dt>Timeline</dt><dd>May–June 2026</dd></div>
+      <div><dt>Technologies</dt><dd>React, Vite, Node.js, Supabase, Gemini API, Capacitor</dd></div>
+      <div><dt>Status</dt><dd>Internally demonstrated prototype</dd></div>
+    </dl>
+  </header>
+  <aside class="case-sidebar">
+    <a href="work.html">← Back to all projects</a>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      <div class="case-index"></div>
+      <select aria-label="On this page"></select>
+    </nav>
+  </aside>
+
+  <div class="case-content">
+    <div class="reading-modes" role="group" aria-label="Reading mode">
+      <button type="button" aria-controls="summary" aria-pressed="true">TL;DR · 1 min</button>
+      <button type="button" aria-controls="deep-dive" aria-pressed="false">Deep dive</button>
+    </div>
+
+    <article id="summary" aria-label="TL;DR">
+      <section id="overview" tabindex="-1">
+        <h2>Following news across publishers</h2>
+        <p>Someone following a court or a tax issue might check several publications for the same update. I designed Legal Lens so readers could scan recent headlines, narrow them by topic, then open a short summary with a link to the reporting behind it.</p>
+        <div class="explorer" data-screens="home search reader saved"></div>
+      </section>
+      <section id="behind" tabindex="-1">
+        <h2>Preparing an article for the feed</h2>
+        <p>I built the initial Node.js importers and Gemini summarization workflow. My fellow intern added importers and led the editorial administration work. We kept the decision to publish with a reviewer.</p>
+        <ol class="strip"><li>RSS feeds</li><li>Extract and classify</li><li>Draft summary</li><li>Review</li><li>Approved feed</li></ol>
+        <p>The scripts collected recent entries, extracted article text and stored pending records in Supabase. The reader showed up to about 60 words of the summary so someone could decide quickly whether to open the source or save the article.</p>
+      </section>
+      <section id="outcome" tabindex="-1">
+        <h2>Internal demonstration</h2>
+        <p>I demonstrated the prototype internally and shared recommendations with the engineering team. I could test ideas in our React app, but I didn’t have access to the production codebase.</p>
+        <p>Recovering the interface with fictional data confirmed that bookmarks and the reading mode survived a reload. Topic preferences stayed within the profile screen. That distinction matters when describing what a returning reader can expect.</p>
+      </section>
+    </article>
+    <article id="deep-dive" aria-label="Deep dive" hidden>
+      <section id="goals" tabindex="-1" data-label="Product goals">
+        <p class="section-label">01 · Product goals</p>
+        <h2>Finding an update worth reading</h2>
+        <p>A reader tracking corporate law might want a quick scan of new developments. Someone following a particular case may already know a name to search for. I wanted both paths to lead to the same place, where a reader could check the source before relying on a summary.</p>
+        <ol class="strip"><li>Discover</li><li>Search or filter</li><li>Read</li><li>Inspect sources</li><li>Save</li></ol>
+        <p>These were design goals I explored during my internship. We didn’t conduct a formal user study.</p>
+      </section>
+      <section id="reading" tabindex="-1" data-label="Mobile reading">
+        <p class="section-label">02 · Mobile information design</p>
+        <h2>Moving from a headline to its source</h2>
+        <p>I separated browsing from reading. The feed gives several headlines room on the same screen. Opening an article gives one update the full height of the phone, with the original reporting close to the summary.</p>
+        <div class="explorer" data-screens="home category search reader sources saved reader-mode"></div>
+        <p>Bottom navigation keeps Home, Search and Saved in the same positions. I used vertical scroll snapping in the reader so the next article settles at the top of the screen. A reader can also choose this layout as the default feed.</p>
+      </section>
+      <section id="pipeline" tabindex="-1" data-label="Content pipeline">
+        <p class="section-label">03 · Content pipeline</p>
+        <h2>From six publisher feeds to one reader</h2>
+        <p>I built the initial ingestion and summarization workflow. My teammate extended the set of importers and focused on the review tools. Each publisher needed its own extraction logic, but the React app could read a common article record.</p>
+        <figure class="architecture">
+          <small>Configured RSS sources</small>
+          <div class="publishers"><span>Bar &amp; Bench</span><span>LiveLaw</span><span>India Legal Live</span><span>Economic Times Legal</span><span>LawBeat</span><span>Verbatim News Network</span></div>
+          <div class="link">↓ &nbsp; Previous 24 hours</div>
+          <ol class="strip"><li>Node.js importers</li><li>Fetch pages and extract paragraphs</li><li>Assign a category by keyword</li></ol>
+          <div class="link">↓ &nbsp; Match on external URL</div>
+          <div class="store"><b>Supabase · Pending articles</b><span>↔</span><b>Gemini · Summary generation</b></div>
+          <div class="link">↓ &nbsp; Editorial decision</div>
+          <ol class="strip"><li>Manual review</li><li>Query approved articles</li><li>React feed and reader</li></ol>
+          <figcaption>Implementation traced from the source code. Recovery used fictional records and an in-memory service.</figcaption>
+        </figure>
+        <p>The Node.js scripts filtered RSS entries to the previous 24 hours, fetched each linked page and used Cheerio to extract paragraph text. Keyword rules assigned categories such as Direct Tax or Corporate.</p>
+        <p>The Supabase upsert ignored conflicts on <code>external_url</code>. That avoided inserting the same URL twice. Two publishers covering the same story at different URLs could still produce separate cards.</p>
+        <p>The runner executes the six imports in sequence, then starts the summary script. The prototype had no verified production schedule.</p>
+      </section>
+      <section id="summaries" tabindex="-1" data-label="AI summaries">
+        <p class="section-label">04 · AI-assisted summarization</p>
+        <h2>Two lengths for the same update</h2>
+        <p>In <code>generateSummaries.js</code>, I asked Gemini 2.5 Flash for roughly 100–150 words, with a stated maximum of 150. The prompt called for neutral prose, the parties and authority involved, important dates and legal references, and the current outcome. It instructed the model to avoid adding facts.</p>
+        <div class="example">
+          <small>Fictional example · Written for this walkthrough, without a model call</small>
+          <div class="choices" role="group" aria-label="Compare article lengths"><button>Source article</button><button>Stored summary</button><button>Reader</button></div>
+          <div class="copy">
+            <small>Willowmere Review &nbsp; / &nbsp; General Law</small>
+            <h3>Willowmere High Court reviews a digital notice rule</h3>
+            <div class="passage" aria-live="polite"></div>
+          </div>
+        </div>
+        <p>Each invocation selects up to three of the newest records with a body and a missing or empty summary. The script writes the result to <code>ai_summary</code>. Review status is separate, so a pending record can still be waiting for a summary.</p>
+        <p>The reader uses the summary when available and falls back to the body. For longer text, it looks for the last sentence ending within the first 60 words. If it finds none, it adds an ellipsis. This can hide a qualification near the end, which is one reason I kept the source link visible. We didn’t establish summary accuracy through a factuality evaluation.</p>
+      </section>
+      <section id="editorial" tabindex="-1" data-label="Editorial review">
+        <p class="section-label">05 · Editorial review</p>
+        <h2>Deciding what reaches the feed</h2>
+        <div class="feature">
+          <button class="zoom" aria-label="Expand Recovered editorial queue showing three fictional pending articles"><img src="assets/projects/legal-lens/queue.webp" width="780" height="1688" alt="Recovered editorial queue showing three fictional pending articles"></button>
+          <div>
+            <p>My teammate led the administrative workflow. New imports enter the queue as pending. The reader-facing query requests only approved articles.</p>
+            <div class="states"><b>Pending</b><div><span>↙ Approved<small>Available in feed</small></span><span>↘ Rejected<small>Excluded from feed</small></span></div></div>
+            <p>Rejecting a story removes it from view immediately. The handler waits 30 seconds before writing the change, giving the editor time to undo it.</p>
+            <small>Private queue with fictional data. Recovery confirmed approval, rejection and undo in the interface. Delayed writes and backend authorization remain unverified.</small>
+          </div>
+        </div>
+        <h3>What the code reads and writes</h3>
+        <dl class="fields">
+          <div><dt>Article</dt><dd>id, title, subtitle, body, ai_summary</dd></div>
+          <div><dt>Classification</dt><dd>category, court</dd></div>
+          <div><dt>Attribution</dt><dd>source_name, source_url, external_url, image_url</dd></div>
+          <div><dt>Publication</dt><dd>status, created_at</dd></div>
+        </dl>
+        <p>These fields appear in the application code. Without the database migrations, I couldn’t verify the complete schema, indexes or row-level security policies.</p>
+      </section>
+      <section id="pagination" tabindex="-1" data-label="Feed pagination">
+        <p class="section-label">06 · Feed pagination</p>
+        <h2>Loading recent stories in batches</h2>
+        <p>I wanted the opening screen to request only a few stories. <code>HomeScreen.jsx</code> asks for three articles from the last three days. As the reader approaches the bottom, the next request adds up to ten. Older posts have their own entry point and cover the three-to-thirty-day window.</p>
+        <figure class="batch">
+          <small>Interactive replay · 21 fictional records from the recovery dataset</small>
+          <div class="progress"><b></b><span>approved articles loaded</span></div>
+          <div class="shelf"><span>Recent · 15</span><div></div></div>
+          <div class="shelf"><span>Older · 3</span><div></div></div>
+          <div class="shelf excluded"><span>Pending · 3</span><div></div></div>
+          <div class="key"><span>Loaded</span><span>Available</span><span>Excluded</span></div>
+          <div class="actions"><button class="advance">Load next batch</button><button class="reset">Reset</button></div>
+          <div class="message" role="status"></div>
+          <figcaption>Each mark represents one article. The buttons replay the original scroll and older-post actions. No timing measurements were taken.</figcaption>
+        </figure>
+        <h3>Keeping a place in the feed</h3>
+        <p>In <code>articlesApi.js</code>, the home query sorts by creation time and then by ID, both descending. The last article supplies both values for the next request. If two stories share a timestamp, the ID tells the query where to continue.</p>
+        <p>Category filters change the database query. Court filters run on articles already loaded, so a matching story farther down the feed can be missed. <code>formatArticle.js</code> checks the court field first, then looks for court names in the headline and summary.</p>
+        <h3>Searching across the collection</h3>
+        <p><code>SearchScreen.jsx</code> waits 300 milliseconds after typing stops before querying the title, subtitle and body. Results load ten at a time. Search uses only a timestamp cursor, so results tied at a page boundary can be skipped. The search reader also has an empty save handler. Bookmarking worked from the main feed and its reader.</p>
+      </section>
+      <section id="preferences" tabindex="-1" data-label="Preferences">
+        <p class="section-label">07 · Persistence</p>
+        <h2>What stays after a reload</h2>
+        <div class="explorer" data-screens="preferences dark saved"></div>
+        <p>The app stores saved and read article IDs, feed mode and language selection in browser storage. In recovery, two bookmarks and the Reader setting survived a reload. Dark mode lasted for the current session.</p>
+        <p>Supabase authentication was integrated, but recovery used a fictional signed-in account. I didn’t verify email sign-in or cross-device synchronization. The language control stores a choice even when translation is unavailable.</p>
+      </section>
+      <section id="mira" tabindex="-1" data-label="Mira and mobile">
+        <p class="section-label">08 · Mobile exploration</p>
+        <h2>Opening Mira from an article</h2>
+        <div class="feature">
+          <button class="zoom" aria-label="Expand Mira panel showing the fictional article title and built-in greeting"><img src="assets/projects/legal-lens/mira.webp" width="780" height="1688" alt="Mira panel showing the fictional article title and built-in greeting"></button>
+          <div>
+            <p>We explored how a reader could ask about an article without leaving it. Opening Mira passes the selected article to a panel that slides over the reader. The title stays visible so the reader knows which story the question concerns.</p>
+            <p>My teammate contributed to Mira, translation and other frontend work alongside the editorial tools.</p>
+            <small>The greeting is part of the original interface. The audited repository didn’t include the chat backend. No reply was generated or verified.</small>
+          </div>
+        </div>
+        <p>The Vite and React app keeps its reading column at a maximum of 430 CSS pixels, even on a wide display. The repository includes a Capacitor Android wrapper. The screens here come from the web prototype, and I can’t verify a native release.</p>
+      </section>
+      <section id="demo" tabindex="-1" data-label="Internal demonstration">
+        <p class="section-label">09 · Internal demonstration</p>
+        <h2>Sharing the prototype with engineering</h2>
+        <p>I demonstrated the prototype internally and shared product feedback and recommendations with the Lexlegis.ai engineering team. I could explore changes directly in our prototype. I didn’t have access to the existing production codebase, so I couldn’t implement those recommendations there or confirm what the team adopted afterward.</p>
+      </section>
+      <section id="reflection" tabindex="-1" data-label="Reflection">
+        <p class="section-label">10 · Reflection</p>
+        <h2>How ingestion shaped the reading experience</h2>
+        <p>Working on ingestion changed how I thought about the reading screen. A rule that looked sensible in the importer, like treating each URL as a separate article, could leave a reader scrolling through several versions of the same development.</p>
+        <p>I’d next group related coverage while preserving a link to each publisher. I’d also compare the stored summary and the shortened reader text against the original reporting. I’d ask reviewers to check whether each version preserves the deciding authority, outcome and any qualifications that change its meaning.</p>
+      </section>
+    </article>
+  </div>
+  <dialog aria-label="Expanded Legal Lens screenshot"><button class="close">Close ×</button><div><button class="enlarge" aria-label="Toggle actual size"><img alt=""></button></div></dialog>
+</main>
+<footer id="contact" class="wrap"></footer>
+</body>
+</html>
