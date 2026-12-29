@@ -1,0 +1,72 @@
+.vibenote {
+  & .case-hero { margin: 0; padding: 0; overflow: hidden; }
+  & img { width: 100%; height: auto; display: block; }
+  & article > section { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  & #summary section:first-child { margin-bottom: var(--space-lg); }
+  & #deep-dive h2 { margin-bottom: 1rem; font-size: clamp(1.8rem, 3.2vw, 2.55rem); }
+  & .body-text { max-width: 65ch; }
+  & .watch-slot {
+    display: grid;
+    grid-template-columns: 54% 1fr;
+    gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+    align-items: center;
+    margin-top: var(--space-md);
+  }
+  & .dial {
+    position: relative;
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    border-radius: 50%;
+    background: black;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  & .dial img, & .sequence img { border-radius: 50%; }
+  & .targets button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-height: 0;
+    padding: 0;
+    border-radius: 99rem;
+    outline: 2px solid #ffa780;
+    outline-offset: 2px;
+  }
+  & .targets button::before { content: ""; position: absolute; inset: -5px -3px; border-radius: inherit; }
+  & .targets button:is(:hover,:focus-visible) {
+    outline: 3px solid #ffe284;
+    box-shadow: 0 0 0 7px #b63256;
+  }
+  & .guide { max-width: 31ch; }
+  & .guide .section-label { display: block; margin-bottom: .8rem; }
+  & .instruction { min-height: 9rem; }
+  & .instruction h3 { font-size: clamp(1.5rem, 2.7vw, 2rem); }
+  & .guide .reset { color: var(--accent); text-decoration: underline; text-underline-offset: .28em; }
+  & .scope, & figcaption { font-size: var(--type-small); color: var(--text-secondary); line-height: 1.55; }
+  & .watch-slot .scope { grid-column: 1/-1; max-width: none; text-align: center; }
+  & .sequence {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(.9rem, 2vw, 1.75rem);
+    margin-block: 2rem;
+  }
+  & .sequence strong { display: block; color: var(--text); font-size: 1rem; margin: 1rem 0 .35rem; font-weight: 500; }
+  & .reaction-study {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+  & .detail { overflow: hidden; aspect-ratio: 1.075; border-radius: var(--image-radius); background: black; }
+  & .detail img { width: 210%; margin: -38% 0 0 -15%; border-radius: 50%; }
+  & .reaction-study figcaption { text-align: center; margin-top: .6rem; }
+  @media (max-width: 43rem) {
+    & .watch-slot, & .reaction-study { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+    & .watch-slot { max-width: 25rem; margin-inline: auto; }
+    & .watch-slot .scope { text-align: left; }
+    & .guide { max-width: none; position: relative; }
+    & .guide .section-label { margin: 0; min-height: 44px; display: flex; align-items: center; }
+    & .instruction { min-height: 7.4rem; }
+    & .reset { position: absolute; top: 0; right: 0; }
+    & .sequence { grid-template-columns: 1fr; gap: 2rem; }
+    & .sequence figure, & .reaction-study figure { width: min(100%, 20rem); margin-inline: auto; }
+  }
+}

@@ -1,0 +1,152 @@
+.wrap {
+  width: min(var(--width-content), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--nav-height);
+  padding-inline: max(var(--gutter), (100% - var(--width-content)) / 2);
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 3vw, 2rem);
+  background: var(--bg);
+  border-bottom: var(--rule);
+  font-size: var(--type-small);
+}
+.site-nav a, .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color .18s;
+}
+.site-nav a:first-child {
+  margin-right: auto;
+  color: var(--text);
+  font: 400 1.17rem var(--font-display);
+}
+.site-nav a[aria-current="page"]:not(:first-child) {
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+.site-nav a[aria-current="page"], .site-nav a:hover, .theme-toggle:hover { color: var(--accent); }
+.theme-toggle {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  width: 40px;
+  justify-content: center;
+  margin-right: -.6rem;
+}
+.theme-toggle[aria-pressed="true"] .moon,
+.theme-toggle[aria-pressed="false"] .sun { display: none; }
+@media (max-width: 26rem) {
+  .site-nav { font-size: .8125rem; gap: 2.4vw; }
+  .site-nav a:first-child { font-size: .98rem; }
+  .theme-toggle { width: 30px; margin-right: -.25rem; }
+}
+@media (max-width: 21rem) {
+  .site-nav { padding-inline: .6rem; gap: .4rem; }
+  .site-nav a:first-child { font-size: .87rem; }
+}
+
+/* Shared page and section rhythm. */
+main { min-height: calc(100svh - 6rem); }
+.page, .section { padding-block: clamp(3rem, 6vw, 5rem); }
+.page { padding-top: calc(var(--nav-height) + clamp(3rem, 6vw, 5rem)); }
+.section, #contact { border-top: var(--rule); }
+.section-head, #contact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.section-head, .page h1 { margin-bottom: var(--space-lg); }
+.section-head h2, .page h1 {
+  font: 400 var(--type-section)/1.1 var(--font-display);
+  letter-spacing: -.025em;
+}
+.section-head a, .resume a, #contact a {
+  color: var(--accent);
+  font-size: var(--type-small);
+  text-decoration: none;
+}
+.section-head a:hover, .resume a:hover, #contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#contact { padding-block: var(--space-lg); }
+#contact a { color: var(--text-secondary); }
+.background-grid, .biography {
+  display: grid;
+  gap: var(--space-lg);
+}
+.background-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#about .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.background-grid article {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: var(--radius-panel);
+}
+.background-grid .role {
+  color: var(--accent);
+  font-size: var(--type-body);
+  font-weight: 500;
+  margin-top: .25rem;
+}
+.background-grid .details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem var(--space-sm);
+  font-size: var(--type-small);
+  margin-bottom: var(--space-sm);
+}
+.background-grid a { color: var(--accent); text-underline-offset: .2em; }
+
+.resume, .resume label:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  font-size: var(--type-small);
+}
+.resume { margin-top: var(--space-lg); }
+.resume label { font-weight: 500; min-width: 0; }
+.resume select {
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 80%, var(--surface));
+  border-radius: var(--space-xs);
+  background: var(--surface);
+  padding-inline: .65rem;
+  color: var(--text);
+  font: 400 1rem var(--font-body);
+  cursor: pointer;
+}
+.resume a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 46rem) {
+  .resume label:not([hidden]) { flex-direction: column; align-items: start; }
+}
+
+.background-grid h3, .lead {
+  font: 400 clamp(1.45rem, 2.2vw, 2rem)/1.23 var(--font-display);
+  letter-spacing: -.015em;
+}
+.lead em { color: var(--accent); }
+.background-grid p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+.biography p { max-width: var(--width-reading); }
+.biography { grid-template-columns: 3fr 2fr; gap: var(--gutter); }
+.biography p + p { margin-top: var(--space-md); }
+.biography img { width: 100%; align-self: center; }
+@media (max-width: 46rem) {
+  .background-grid, .biography { grid-template-columns: 1fr; }
+}

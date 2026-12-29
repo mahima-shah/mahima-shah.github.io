@@ -1,0 +1,378 @@
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-height);
+}
+#contact { padding-block: var(--space-sm); }
+.personal {
+  width: min(92rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  flex: 1 0 auto;
+  padding-block: clamp(2rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+}
+.introduction {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 4%;
+  font-size: clamp(1rem, 1.22vw, 1.125rem);
+  line-height: 1.55;
+}
+.introduction h1 {
+  align-self: center;
+  font: 400 clamp(3rem, 5.5vw, 5rem)/1.04 var(--font-display);
+  letter-spacing: -.025em;
+}
+.introduction p + p { margin-top: .875rem; }
+
+.sketchbook {
+  container-type: inline-size;
+  display: grid;
+  min-width: 0;
+}
+.mosaic {
+  --columns: 9;
+  --gap: clamp(5px, .92cqw, 10px);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-areas:
+    "travel travel dance making making entertainment michigan michigan food"
+    "travel travel dance mumbai mumbai mumbai michigan michigan food"
+    "people people music mumbai mumbai mumbai community documenting puzzles";
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  aspect-ratio: 2.95;
+  grid-auto-flow: dense;
+}
+@media (max-width: 60rem) {
+  .introduction { display: block; max-width: var(--width-reading); }
+  .introduction h1 { margin-bottom: var(--space-md); }
+  .mosaic {
+    --columns: 4;
+    grid-template-areas: none;
+    aspect-ratio: auto;
+    grid-template-rows: none;
+    grid-auto-rows: calc((100cqw + var(--gap)) / var(--columns) - var(--gap));
+  }
+  .mosaic .tile {
+    grid-column: span min(var(--columns), var(--width));
+    grid-row: span var(--height);
+  }
+  @container (width < 34rem) { .mosaic { --columns: 2; } }
+}
+
+@media (max-width: 48rem) {
+  .introduction h1 { font-size: clamp(2.5rem, 11vw, 4rem); }
+}
+.tile {
+  grid-area: var(--area);
+  --paper: color-mix(in srgb, var(--surface) 38%, var(--border));
+  --ink: color-mix(in srgb, var(--text) 90%, var(--tint));
+  --strength: 18%;
+  --highlight: color-mix(in srgb, var(--wash) var(--strength), var(--surface));
+  --detail: color-mix(in srgb, var(--wash) 80%, var(--text));
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tint) 3%, var(--paper));
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .3s;
+}
+:root[data-theme="dark"] .tile {
+  --paper: color-mix(in srgb, var(--surface) 72%, var(--border));
+  --strength: 23%;
+  --detail: color-mix(in srgb, var(--wash) 62%, var(--text));
+}
+.tile svg {
+  position: absolute;
+  width: 82%;
+  height: 78%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.32;
+  overflow: visible;
+}
+.tile:is([data-sketch="travel"], [data-sketch="michigan"]) svg {
+  width: 74%;
+  height: 74%;
+  stroke-width: .91;
+}
+.tile[data-sketch="mumbai"] svg { width: 93%; stroke-width: 1.15; }
+.tile[data-sketch="music"] svg { width: 96%; height: 94%; transform: rotate(25deg); }
+
+.tile span {
+  position: absolute;
+  bottom: .35rem;
+  inset-inline: .3rem;
+  font: 500 var(--type-label)/1.12 var(--font-body);
+  color: var(--text);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.tile .detail {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .55s cubic-bezier(.2,.75,.25,1), color .25s, fill .25s;
+}
+.tile:is(:hover, :focus-visible) { background: var(--highlight); }
+.tile:is(:hover, :focus-visible) span { opacity: 1; }
+.tile:is(:hover, :focus-visible) .detail { color: var(--detail); }
+/* Tint only closed shapes so open pen strokes stay unfilled. */
+.tile:is([data-sketch="travel"], [data-sketch="mumbai"], [data-sketch="community"],
+         [data-sketch="puzzles"], [data-sketch="entertainment"], [data-sketch="documenting"]) .detail {
+  fill: var(--detail-fill, transparent);
+}
+.tile:is(:hover, :focus-visible) {
+  --detail-fill: color-mix(in srgb, var(--wash) 32%, transparent);
+}
+.tile:focus-visible { z-index: 1; outline-offset: 1px; }
+.tile:is(:hover, :focus-visible) span {
+  background: var(--highlight);
+}
+@media (hover: none), (pointer: coarse) {
+  .tile span { opacity: 1; }
+  .tile[data-sketch] svg { height: calc(88% - 1.6rem); top: 6%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile:is(:hover, :focus-visible) .detail { transform: var(--gesture); }
+  [data-sketch="travel"] { --gesture: translate(6px,-5px) rotate(9deg); }
+  [data-sketch="mumbai"] { --gesture: translateX(-16px) rotate(-3deg); }
+  [data-sketch="michigan"] { --gesture: translateX(-7px); }
+  [data-sketch="music"] { --gesture: translate(-8px,7px) rotate(5deg); }
+  [data-sketch="dance"] { --gesture: rotate(7deg) translateY(-3px); }
+  [data-sketch="making"] { --gesture: translate(5px,1px) scaleX(1.08); }
+  [data-sketch="puzzles"] { --gesture: translate(-13px,13px); }
+  [data-sketch="food"] { --gesture: rotate(-8deg) translateY(-4px); }
+  [data-sketch="entertainment"] { --gesture: translate(2px,12px) rotate(17deg); }
+  [data-sketch="documenting"] { --gesture: rotate(32deg); }
+  [data-sketch="documenting"] .detail { transform-box: view-box; transform-origin: 49px 74px; }
+  [data-sketch="people"] { --gesture: translate(-5px,-2px) rotate(-4deg); }
+  [data-sketch="community"] { --gesture: translateY(-6px) scale(1.07); }
+}
+
+/* The close control stays visible while the journal entry scrolls. */
+html:has(#scrapbook[open]) { overflow: hidden; }
+#scrapbook {
+  --inset: clamp(1.35rem, 3vw, 2.5rem);
+  --wash-paper: color-mix(in srgb, var(--wash) 12%, var(--bg));
+  width: min(36rem, 100% - 2rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+#scrapbook:has(.album:not([hidden])) { width: min(50rem, 100% - 2rem); }
+#scrapbook::backdrop { background: rgb(18 16 19 / .48); }
+.paper {
+  padding: var(--inset);
+  max-height: min(86dvh, 58rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  font: 400 1rem/1.6 var(--font-body);
+}
+#scrapbook button {
+  font: 500 var(--type-small) var(--font-body);
+  color: inherit;
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  cursor: pointer;
+}
+#scrapbook .dismiss {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--wash-paper);
+}
+#scrapbook .dismiss:hover { background: color-mix(in srgb, var(--wash) 23%, var(--bg)); }
+#scrapbook .dismiss:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.paper header {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  padding-right: 1.75rem;
+}
+.paper h2 {
+  font: 400 clamp(1.5rem, 2.1vw, 1.6875rem)/1.14 var(--font-display);
+  letter-spacing: -.02em;
+}
+.memory-sketch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--wash-paper);
+  border-radius: .8rem;
+}
+.memory-sketch svg {
+  width: 80%;
+  height: 80%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.memory-sketch svg:is([viewBox="0 0 240 120"], [viewBox="0 0 120 240"]) { stroke-width: 2.8; }
+.memory-sketch .detail { color: color-mix(in srgb, var(--wash) 72%, var(--text)); }
+#memory-intro:not(:empty) { margin-top: .5rem; }
+#memory-story:not(:empty) {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: var(--rule);
+  white-space: pre-line;
+  max-width: 62ch;
+}
+#memory-media { display: grid; gap: 1.25rem 1rem; margin-top: 1.5rem; }
+#memory-media img {
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  object-fit: contain;
+}
+#memory-media.collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collage figure:first-child:nth-last-child(3) { grid-column: 1/-1; }
+.paper figcaption, .photo-controls {
+  margin-top: .5rem;
+  font-size: var(--type-small);
+  color: var(--text-secondary);
+}
+.photo-controls:not([hidden]), .memory-links:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.memory-links:not(:empty) { justify-content: start; gap: .75rem 1.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.memory-links a { color: var(--accent); text-underline-offset: .25em; }
+.photo-controls button:hover { text-decoration: underline; }
+@media (max-width: 34rem) {
+  .paper header { grid-template-columns: 1fr; gap: 1rem; padding-right: 0; }
+  .memory-sketch { width: 4.5rem; }
+  #memory-media.collage { grid-template-columns: 1fr; }
+}
+
+/* Making Things */
+#scrapbook.making:has(.album) {
+  width: min(56rem, 100% - 2rem);
+  --inset: clamp(1.25rem, 3vw, 2rem);
+}
+.making .paper { max-height: 90dvh; }
+#scrapbook.making .dismiss { z-index: 1; }
+.making .paper header { grid-template-columns: 4rem 1fr; gap: 1rem; padding-right: 2.5rem; }
+.making .memory-sketch { width: 4rem; }
+.making #memory-story {
+  max-width: none;
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border: none;
+  column-count: 2;
+  column-gap: 2.25rem;
+  line-height: 1.55;
+}
+.making #memory-story span { display: block; break-inside: avoid; }
+.making #memory-story span + span { margin-top: .9rem; }
+.making #memory-media.collage {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.making .collage figure:first-child:nth-last-child(3) { grid-column: auto; }
+.making figcaption { text-align: center; }
+#scrapbook .crochet-photo {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: .45rem;
+}
+#memory-media .crochet-photo img, .crochet-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.1;
+  max-height: none;
+  border-radius: .45rem;
+  object-fit: cover;
+}
+.crochet-clip { position: relative; }
+#scrapbook .crochet-clip button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: .3rem;
+  right: .3rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #141013b8 52%, transparent 55%);
+}
+.crochet-clip button::after {
+  content: "";
+  width: 4px;
+  height: 12px;
+  border-inline: 3px solid white;
+}
+.crochet-clip button.paused::after {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 7px solid transparent;
+  border-left: 11px solid white;
+  border-right: none;
+}
+.crochet-view {
+  margin: auto;
+  max-width: 94vw;
+  max-height: 92dvh;
+  border: none;
+  border-radius: .65rem;
+  background: var(--bg);
+}
+.crochet-view::backdrop { background: rgb(10 9 12 / .74); }
+.crochet-view img { display: block; max-width: 94vw; max-height: 92dvh; }
+.crochet-view .dismiss {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+@media (max-width: 48rem) {
+  .making #memory-story { column-count: 1; }
+  #memory-media .crochet-photo img, .crochet-clip video { aspect-ratio: 1; }
+}
+@media (max-width: 36rem) {
+  .making #memory-media.collage { grid-template-columns: 1fr; }
+  .making .paper header { grid-template-columns: 3rem 1fr; gap: .75rem; }
+  .making .memory-sketch { width: 3rem; }
+}
+
+/* Contain the rotated violin within the narrow two-column scrapbook. */
+@media (max-width: 60rem) {
+  @container (width < 34rem) {
+    .tile[data-sketch="music"] svg { transform: rotate(25deg) scale(.9); }
+  }
+}

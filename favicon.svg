@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Mahima Shah</title>
+  <rect width="64" height="64" rx="14" fill="#8e2446"/>
+  <g fill="none" stroke="#f5d990" opacity=".5">
+    <ellipse cx="32" cy="32" rx="28" ry="19" transform="rotate(-12 32 32)"/>
+    <ellipse cx="32" cy="32" rx="28" ry="22" transform="rotate(-12 32 32)"/>
+  </g>
+  <path fill="#fffdf9" d="M13 48v-2l4-1V19l-4-1v-2h13l7 20 7-20h12v2l-4 1v26l4 1v2H36v-2l4-1V24l-9 24h-2l-9-24v21l5 1v2z"/>
+</svg>

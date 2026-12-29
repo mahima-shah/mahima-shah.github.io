@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Mahima Shah — Personal Scrapbook</title>
+  <link rel="canonical" href="https://mahimashah.xyz/about.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Meet Mahima Shah, a University of Michigan data science student from Mumbai, through an illustrated scrapbook of personal interests and creative projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/about.html">
+  <meta property="og:title" content="About Mahima Shah — Personal Scrapbook">
+  <meta property="og:description" content="Meet Mahima Shah, a University of Michigan data science student from Mumbai, through an illustrated scrapbook of personal interests and creative projects.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/about.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="About Mahima Shah — Personal Scrapbook">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Mahima Shah — Personal Scrapbook">
+  <meta name="twitter:description" content="Meet Mahima Shah, a University of Michigan data science student from Mumbai, through an illustrated scrapbook of personal interests and creative projects.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/about.jpg">
+  <meta name="twitter:image:alt" content="About Mahima Shah — Personal Scrapbook">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <script defer src="js/memories.js"></script>
+  <script defer src="js/about.js"></script>
+</head>
+<body id="top">
+<main class="personal">
+  <header class="introduction">
+    <h1>Hi, I'm Mahima!</h1>
+    <div>
+      <p>I'm a senior studying Data Science at the University of Michigan, interested in engineering, design and the space between them.</p>
+      <p>I enjoy taking an idea from its earliest stages to something people can actually use. I'm especially interested in how thoughtful design and technology can make everyday experiences simpler and more enjoyable.</p>
+      <p>I grew up in Mumbai and have since found a second home in Ann Arbor. I love exploring new places, documenting little moments and finding new ways to be creative.</p>
+    </div>
+  </header>
+  <section class="sketchbook" aria-label="Personal collections">
+    <div class="mosaic"></div>
+  </section>
+</main>
+<dialog id="scrapbook" aria-labelledby="memory-title">
+  <form method="dialog">
+    <button class="dismiss" aria-label="Close scrapbook" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </form>
+  <div class="paper">
+    <header>
+      <div class="memory-sketch" aria-hidden="true"></div>
+      <div>
+        <h2 id="memory-title"></h2>
+        <p id="memory-intro"></p>
+      </div>
+    </header>
+    <p id="memory-story"></p>
+    <div class="album" hidden>
+      <div id="memory-media" aria-live="polite" aria-atomic="true"></div>
+      <div class="photo-controls" hidden>
+        <button type="button" id="previous">← Previous</button>
+        <span id="count"></span>
+        <button type="button" id="next">Next →</button>
+      </div>
+    </div>
+    <div class="memory-links"></div>
+  </div>
+</dialog>
+<footer id="contact" class="wrap"></footer>
+</body>
+</html>

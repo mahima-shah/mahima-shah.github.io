@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 398" width="600" height="398" font-family="system-ui, sans-serif" fill="#182e37">
+  <rect width="600" height="398" fill="#edf5f1"/>
+  <text x="36" y="50" font-size="17" letter-spacing="2">30-DAY MORTALITY  /  TRAINING SET</text>
+  <text x="36" y="98" font-size="32" font-family="Georgia, serif">Where the predictions differed</text>
+  <g font-size="18">
+    <text x="36" y="152">Recorded deaths</text><text x="564" y="152" text-anchor="end">1,533</text>
+    <text x="36" y="261">Recorded survivors</text><text x="564" y="261" text-anchor="end">8,467</text>
+  </g>
+  <!-- Each bar spans its own outcome group. -->
+  <path fill="#87354c" d="M36 166h528v48H36zM36 275h528v48H36z"/>
+  <path fill="#21665f" d="M36 166h339.60v48H36zM36 275h433.77v48H36z"/>
+  <g font-size="20" fill="white">
+    <text x="52" y="197">986</text><text x="548" y="197" text-anchor="end">547</text>
+    <text x="52" y="306">6,956</text><text x="548" y="306" text-anchor="end">1,511</text>
+  </g>
+  <circle cx="43" cy="362" r="7" fill="#21665f"/><circle cx="250" cy="362" r="7" fill="#87354c"/>
+  <g font-size="17"><text x="60" y="368">Correct prediction</text><text x="267" y="368">Incorrect prediction</text></g>
+</svg>

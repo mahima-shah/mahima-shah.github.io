@@ -1,0 +1,64 @@
+.case-study.ventures {
+  --wash: color-mix(in srgb, #83b7db 15%, var(--bg));
+  --width-reading: 66ch;
+  & [hidden] { display: none; }
+  & button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; min-height: 44px; }
+  & :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  & .expand { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+  & img { display: block; width: 100%; height: auto; }
+  & .screens, & .comparison, & .step {
+    display: grid;
+    align-items: center;
+    gap: 4%;
+    padding: 6%;
+    background: var(--wash);
+    border-radius: 1rem;
+  }
+  & .screens { grid-template-columns: 1fr 1.1fr 1fr; background: linear-gradient(150deg, var(--wash) 55%, color-mix(in srgb, #f6d874 26%, var(--bg))); }
+  & :is(.screens,.comparison,.step) img { box-shadow: 0 6px 18px #15283e24; border-radius: .4rem; }
+  & article section { margin-bottom: var(--chapter-gap); }
+  & article h2 { font-size: clamp(1.9rem, 3vw, 2.55rem); margin-bottom: 1rem; }
+  & article h3 { margin: 2rem 0 .75rem; text-wrap: wrap; }
+  & article p { max-width: var(--width-reading); line-height: 1.7; }
+  & p + p { margin-top: 1rem; }
+  & .research, & .comparison, & .panel > figure, & .step, & .evidence { margin-block: 1.6rem; }
+  & .research, & .evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; }
+  & .research dl { display: grid; gap: 1rem; font-size: .95rem; }
+  & .research dt { color: var(--accent); }
+  & figcaption { margin-top: .85rem; color: var(--text-secondary); font-size: var(--type-small); }
+  & .choices { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: 1.25rem; border-bottom: var(--rule); }
+  & .choices button { padding: .4rem 0; border-bottom: 2px solid transparent; font-size: .95rem; }
+  & .choices .pencil {
+    width: .85em;
+    vertical-align: -.05em;
+    fill: none;
+    stroke: var(--text-secondary);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  & .choices button:is(:hover,[aria-pressed=true]) { border-color: var(--accent); color: var(--accent); }
+  & .evidence { padding-block: 1.4rem; border-block: var(--rule); align-items: start; }
+  & .evidence p { margin: 0; }
+  & .evidence strong { display: block; font: 400 2.4rem var(--font-display); color: var(--accent); }
+  & .step { grid-template-columns: 36% 1fr; gap: 9%; padding: 4% 9%; }
+  & .step h3 { margin-top: .5rem; }
+  & .comparison { grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4%; align-items: start; }
+  & .comparison button { display: grid; align-items: center; width: min(100%,13rem); margin: auto; aspect-ratio: 1/2.24; }
+  & .comparison strong { display: block; color: var(--text); margin-bottom: .25rem; }
+  & .panel > figure img { max-height: 46rem; object-fit: contain; }
+  & dialog { margin: auto; width: 96vw; max-width: 96vw; max-height: 96dvh; background: var(--bg); color: var(--text); border: none; padding: .75rem; }
+  & dialog::backdrop { background: #101521cc; }
+  & dialog > div:first-child { display: flex; justify-content: space-between; }
+  & .viewport { overflow: auto; height: 80dvh; }
+  & .viewport img { height: 100%; object-fit: contain; }
+  & .viewport.actual img { width: auto; height: auto; max-width: none; margin: auto; }
+  @media (max-width: 42rem) {
+    & .research, & .step { grid-template-columns: 1fr; gap: 1.25rem; }
+    & .step button { max-width: 11rem; margin: auto; }
+    & .step { padding: 1.25rem; }
+    & .comparison:has(figure:nth-child(3)) { grid-auto-flow: row; gap: 1.25rem; }
+    & .comparison:has(figure:nth-child(3)) figure { display: grid; grid-template-columns: 45% 1fr; gap: 1rem; align-items: center; }
+    & .choices { column-gap: .95rem; }
+    & .evidence p { font-size: .95rem; }
+  }
+}

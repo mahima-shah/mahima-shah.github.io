@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Creations Bakery POS · Software Engineering — Mahima Shah</title>
+  <link rel="canonical" href="https://mahimashah.xyz/sweet-creations.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Explore Mahima Shah’s desktop point-of-sale system for a bakery, from order entry and receipts to ingredient tracking with Python, PyQt5 and SQLite.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/sweet-creations.html">
+  <meta property="og:title" content="Sweet Creations Bakery POS · Software Engineering — Mahima Shah">
+  <meta property="og:description" content="Explore Mahima Shah’s desktop point-of-sale system for a bakery, from order entry and receipts to ingredient tracking with Python, PyQt5 and SQLite.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/sweet-creations.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sweet Creations Bakery POS · Software Engineering — Mahima Shah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sweet Creations Bakery POS · Software Engineering — Mahima Shah">
+  <meta name="twitter:description" content="Explore Mahima Shah’s desktop point-of-sale system for a bakery, from order entry and receipts to ingredient tracking with Python, PyQt5 and SQLite.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/sweet-creations.jpg">
+  <meta name="twitter:image:alt" content="Sweet Creations Bakery POS · Software Engineering — Mahima Shah">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script defer src="js/case-study.js"></script>
+  <script defer src="js/sweet-creations.js"></script>
+  <link rel="stylesheet" href="css/sweet-creations.css">
+  <link rel="stylesheet" href="css/case-header.css">
+</head>
+<body id="top">
+<main class="case-study wrap sweet-creations">
+  <header class="project">
+    <div class="case-intro">
+      <h1>Sweet Creations</h1>
+      <p class="tagline">Bakery inventory management and point-of-sale system</p>
+      <p class="description">While in high school, I designed and hand-coded a desktop application for a bakery owner. I interviewed her, built the tools she needed to take orders and track ingredients, and evaluated the result with her.</p>
+      <div class="resources"><a href="https://github.com/mahima-shah/CS-IA">GitHub ↗</a> <small>Access may be restricted</small></div>
+    </div>
+    <figure><button class="zoom" aria-label="Expand Billing window with cupcakes and brownies in the cart"><img src="assets/projects/sweet-creations/billing.webp" alt="Billing window with cupcakes and brownies in the cart"></button><figcaption>Screens recovered in 2026 from the original application using synthetic data.</figcaption></figure>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>Independent Software Developer</dd></div>
+      <div><dt>Context</dt><dd>Independent project</dd></div>
+      <div><dt>Team</dt><dd>Solo</dd></div>
+      <div><dt>Timeline</dt><dd>2021–2023</dd></div>
+      <div><dt>Technologies</dt><dd>Python, PyQt5, SQLite, SQL, ReportLab</dd></div>
+      <div><dt>Status</dt><dd>Completed and client-evaluated</dd></div>
+    </dl>
+  </header>
+  <aside class="case-sidebar">
+    <a href="work.html">← Back to all projects</a>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      <div class="case-index"></div>
+      <select aria-label="On this page"></select>
+    </nav>
+  </aside>
+
+  <div class="case-content">
+    <div class="reading-modes" role="group" aria-label="Reading mode">
+      <button type="button" aria-controls="summary" aria-pressed="true">TL;DR · 1 min</button>
+      <button type="button" aria-controls="deep-dive" aria-pressed="false">Deep dive</button>
+    </div>
+
+    <article id="summary" aria-label="TL;DR">
+      <section id="overview" tabindex="-1">
+        <h2>Planning for advance orders</h2>
+        <p>The owner took orders by phone and message, then wrote down the details. An order placed weeks ahead was easy to overlook when shopping for ingredients. Sometimes she discovered a shortage halfway through baking.</p>
+        <p>I built a shared menu for billing and inventory. Each product has a price and a recipe. The application calculates the bill as she fills the cart. When she saves the order, it uses the recipes to update stock. She can look up delivery dates, generate a PDF receipt at checkout and close completed orders.</p>
+      </section>
+      <section id="example" tabindex="-1">
+        <h2>How an order changes stock</h2>
+        <p>Six cupcakes and two brownies need 72 units of cocoa. With 60 on hand, the bakery can accept the order and see that it needs another 12. Try changing the quantities before saving.</p>
+        <div class="simulation"></div>
+        <figure><button class="zoom" aria-label="Expand Ingredient report showing cocoa at negative twelve"><img src="assets/projects/sweet-creations/report.webp" alt="Ingredient report showing cocoa at negative twelve"></button><figcaption>The original application’s PDF report after saving the example order.</figcaption></figure>
+      </section>
+      <section id="lessons" tabindex="-1">
+        <h2>Client feedback</h2>
+        <p>The owner rated order entry 4 out of 5. She appreciated seeing shortages in the inventory table and wanted an earlier warning. Following the project from interview through evaluation taught me to ask when someone needs information. A shortage flag only helps if the owner checks the table before shopping.</p>
+      </section>
+    </article>
+    <article id="deep-dive" aria-label="Deep dive" hidden>
+      <section id="research" tabindex="-1" data-label="Requirements">
+        <p class="section-label">01 · Research</p>
+        <h2>Taking orders across calls and messages</h2>
+        <p>In our interview, the owner described moving between her phone and a notebook to keep track of orders. A booking could come in fifteen days before delivery. She had to find it again, scale the recipe and check what was left in the kitchen. A missing ingredient meant stopping work for another shopping trip.</p>
+        <p>I used those steps to define what she should be able to do from one computer, even without an internet connection.</p>
+        <dl class="mapping">
+          <div><dt>Details spread across messages</dt><dd>Save customer details with each order</dd></div>
+          <div><dt>Advance bookings</dt><dd>Track delivery dates and open orders</dd></div>
+          <div><dt>Scaling recipes by hand</dt><dd>Deduct ingredients for each item ordered</dd></div>
+          <div><dt>Unexpected shortages</dt><dd>Show the amount missing in inventory</dd></div>
+          <div><dt>Manual billing</dt><dd>Calculate discounts and generate PDF receipts</dd></div>
+        </dl>
+      </section>
+      <section id="design" tabindex="-1" data-label="Planning and design">
+        <p class="section-label">02 · Planning and design</p>
+        <h2>From requirements to desktop layouts</h2>
+        <p>Before coding, I mapped how the owner would enter an order and which records each action would change. I broke the project into 40 tasks, including time to show her the prototype and revisit the design.</p>
+        <ol class="timeline">
+          <li>Gather requirements</li><li>Model the system</li><li>Design screens<small>March 2022</small></li><li>Build a prototype<small>April 2022</small></li><li>Test workflows<small>August 2022</small></li><li>Review and refine<small>Aug–Sept 2022</small></li>
+        </ol>
+        <small>Planned milestones from my task record, which ran from September 2021 to February 2023.</small>
+        <h3>Original wireframes and working screens</h3>
+        <div class="choices" role="group" aria-label="Compare screens">
+          <button aria-pressed="true" aria-controls="pair-0">Inventory</button>
+          <button aria-pressed="false" aria-controls="pair-1">Products</button>
+          <button aria-pressed="false" aria-controls="pair-2">Billing</button>
+        </div>
+        <div id="pair-0" >
+          <div class="pair"><figure><button class="zoom" aria-label="Expand Original inventory wireframe"><img src="assets/projects/sweet-creations/plan-inventory.webp" alt="Original inventory wireframe"></button><figcaption>Original wireframe</figcaption></figure><figure><button class="zoom" aria-label="Expand Recovered inventory window"><img src="assets/projects/sweet-creations/inventory.webp" alt="Recovered inventory window"></button><figcaption>Recovered application · 2026</figcaption></figure></div>
+          <p>I kept the ingredient fields and actions together on the left. The table stays visible while the owner checks quantities or updates prices.</p>
+        </div>
+        <div id="pair-1" hidden>
+          <div class="pair"><figure><button class="zoom" aria-label="Expand Original products wireframe"><img src="assets/projects/sweet-creations/plan-products.webp" alt="Original products wireframe"></button><figcaption>Original wireframe</figcaption></figure><figure><button class="zoom" aria-label="Expand Recovered products window"><img src="assets/projects/sweet-creations/products.webp" alt="Recovered products window"></button><figcaption>Recovered application · 2026</figcaption></figure></div>
+          <p>I reused the inventory layout for products so adding a menu item felt familiar. The working screen also links directly to recipe management.</p>
+        </div>
+        <div id="pair-2" hidden>
+          <div class="pair"><figure><button class="zoom" aria-label="Expand Original billing wireframe"><img src="assets/projects/sweet-creations/plan-billing.webp" alt="Original billing wireframe"></button><figcaption>Original wireframe</figcaption></figure><figure><button class="zoom" aria-label="Expand Recovered billing window"><img src="assets/projects/sweet-creations/billing.webp" alt="Recovered billing window"></button><figcaption>Recovered application · 2026</figcaption></figure></div>
+          <p>I arranged checkout in three columns. The owner can select a product, check the customer and delivery details against the cart, then review the bill without switching windows.</p>
+        </div>
+      </section>
+      <section id="architecture" tabindex="-1" data-label="Architecture">
+        <p class="section-label">03 · Architecture</p>
+        <h2>How the desktop application works</h2>
+        <p>I wrote a Python class for each window. A click emits a PyQt5 signal that calls a method on the window. For example, the product window imports the recipe class directly and opens it when the owner selects Add a Recipe.</p>
+        <figure class="architecture">
+          <strong>Bakery owner</strong><span>↓ &nbsp; Clicks and form entries</span>
+          <div><b>PyQt5 windows</b>
+            <ul><li>Ingredients</li><li>Products → Recipes</li><li>Billing</li><li>Order details</li></ul>
+          </div>
+          <div class="branches"><div><span>↕ &nbsp; Read and write records</span><b>SQLite</b>Local database</div><div><span>↓ &nbsp; Format and export</span><b>ReportLab</b>PDF receipts and reports</div></div>
+        </figure>
+        <p>Each window ran SQL directly against the same local file. The billing window built receipts from the cart, while inventory and order windows queried saved records for their reports.</p>
+      </section>
+      <section id="database" tabindex="-1" data-label="Database">
+        <p class="section-label">04 · Data modeling</p>
+        <h2>How seven tables store an order</h2>
+        <p>My original model gave customers and ingredient categories separate tables. In the working database, each order stores its own customer details and ingredients have no category record. That made it easy to retrieve one order, but harder to recognize a returning customer.</p>
+        <p>I used one recipe row per ingredient in a product. For six cupcakes, the code looks up every row named Cocoa Cupcake, multiplies the listed quantity by six and finds each ingredient by name.</p>
+        <div class="schema">
+          <small>Select a table to inspect its fields. Dotted lines show links made in Python. SQLite declares no foreign keys.</small>
+          <div class="network"></div>
+          <div class="fields" aria-live="polite"></div>
+        </div>
+        <p>The cart holds a unit price, but saved order lines keep only the product name and quantity alongside the order ID. The receipt preserves the prices charged. Recalculating an old bill from today’s menu could produce a different total.</p>
+      </section>
+      <section id="inventory" tabindex="-1" data-label="Order simulator">
+        <p class="section-label">05 · Inventory logic</p>
+        <h2>Calculating stock from the cart</h2>
+        <p>Two different products can draw from the same supply. To find how much of an ingredient an order needs, multiply each product’s quantity by its recipe requirement, then add the results. The application saves the order even if the balance goes negative. That number tells the owner how much she still needs to buy.</p>
+        <div class="simulation"></div>
+        <figure><button class="zoom" aria-label="Expand Inventory after the example order with cocoa marked In Shortage"><img src="assets/projects/sweet-creations/deduction.webp" alt="Inventory after the example order with cocoa marked In Shortage"></button><figcaption>Recovered inventory after saving the default order. Flour fell to 4,770 and cocoa to −12.</figcaption></figure>
+      </section>
+      <section id="orders" tabindex="-1" data-label="Orders and reports">
+        <p class="section-label">06 · Order management</p>
+        <h2>From checkout to delivery</h2>
+        <div class="fulfil">
+          <ol>
+            <li>Enter customer details and a delivery date.</li>
+            <li>Select products and quantities.</li>
+            <li>Review the total after any discount.</li>
+            <li>Save the order, deduct stock and optionally generate a receipt.</li>
+            <li>Select the open order to retrieve its items.</li>
+            <li>Close the order when it’s complete.</li>
+          </ol>
+          <figure><button class="zoom" aria-label="Expand Receipt for order K00S showing a ₹68 discount and ₹612 total"><img src="assets/projects/sweet-creations/receipt.webp" alt="Receipt for order K00S showing a ₹68 discount and ₹612 total"></button><figcaption>Recovered PDF · contact details removed</figcaption></figure>
+        </div>
+        <p>I tracked outstanding quantities separately from ingredient stock. Saving this order added six cupcakes and two brownies to the bakery’s workload. Closing it removed those eight items from the count. The ingredients had already been deducted at checkout.</p>
+        <figure><button class="zoom" aria-label="Expand Order K00S selected with both line items displayed"><img src="assets/projects/sweet-creations/order.webp" alt="Order K00S selected with both line items displayed"></button><figcaption>Selecting an order on the left loads its products and quantities on the right.</figcaption></figure>
+        <h3>Reports for the kitchen</h3>
+        <p>ReportLab generated PDFs for all, open and closed orders, plus inventory and shortage lists. During recovery, the surplus report came back empty. Its query looked for “In Stock” while new records used “In Surplus”.</p>
+        <figure><button class="zoom" aria-label="Expand Inventory report with seven ingredients and one shortage"><img src="assets/projects/sweet-creations/report.webp" alt="Inventory report with seven ingredients and one shortage"></button><figcaption>All ingredients after the example sale. The status column identifies what needs restocking.</figcaption></figure>
+      </section>
+      <section id="evaluation" tabindex="-1" data-label="Testing and evaluation">
+        <p class="section-label">07 · Testing and evaluation</p>
+        <h2>Checking the workflow against requirements</h2>
+        <p>I recorded inputs, expected behavior and observed results for manual checks numbered through 62. In 2026 I revisited a smaller set of workflows with synthetic data and compared the interface, database and PDF output.</p>
+        <dl class="mapping">
+          <div><dt>Original cases 55, 57 and 58</dt><dd>Checked that saving cleared the cart, orders loaded and selecting a row retrieved its items.</dd></div>
+          <div><dt>2026 · Billing</dt><dd>The form and saved receipt agreed on ₹680 less ₹68. The separate preview code sets the final amount to zero.</dd></div>
+          <div><dt>2026 · Stock</dt><dd>The order consumed 72 units of cocoa. SQLite recorded −12 and the table flagged a shortage.</dd></div>
+          <div><dt>2026 · Completion</dt><dd>Closing the order returned both product counts to zero. Stock stayed unchanged.</dd></div>
+        </dl>
+        <h3>Feedback from the bakery owner</h3>
+        <p>The owner rated order entry 4 out of 5. She found it useful to see shortages in the table and wanted reminders before supplies ran low. She could browse orders but also wanted to identify repeat customers and see trends. Those requests remained future work.</p>
+      </section>
+      <section id="reflection" tabindex="-1" data-label="Reflection">
+        <p class="section-label">08 · Reflection</p>
+        <h2>What I would change today</h2>
+        <p>This was one of my first substantial software projects. Working independently in high school meant I could follow a request from an interview through a sketch, a Python method and a change in SQLite. I learned to check what happened to the records after the window closed.</p>
+        <p>My later database coursework changed how I think about saving an order. I committed the header, line items and inventory updates in separate steps. Today I’d put them in one transaction so a failure halfway through would roll everything back.</p>
+        <p>I’d also link recipes to stable product and ingredient IDs with foreign keys. Renaming a cupcake should never disconnect it from its recipe. Finally, I’d check that an order is still open before closing it, so a second click can’t subtract the same quantities twice.</p>
+      </section>
+    </article>
+  </div>
+  <dialog aria-label="Expanded image">
+    <button class="close">Close ×</button>
+    <div><button class="magnify" aria-label="Toggle actual size"><img alt=""></button></div>
+  </dialog>
+</main>
+<footer id="contact" class="wrap"></footer>
+</body>
+</html>

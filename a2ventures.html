@@ -3,925 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A2Ventures, Mahima Shah</title>
+  <title>A2Ventures · Interaction Design — Mahima Shah</title>
+  <link rel="canonical" href="https://mahimashah.xyz/a2ventures.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Follow the research, storyboards and usability tests behind a student prototype for exploring Ann Arbor through weekly recommendations and rewards.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahima Shah">
+  <meta property="og:url" content="https://mahimashah.xyz/a2ventures.html">
+  <meta property="og:title" content="A2Ventures · Interaction Design — Mahima Shah">
+  <meta property="og:description" content="Follow the research, storyboards and usability tests behind a student prototype for exploring Ann Arbor through weekly recommendations and rewards.">
+  <meta property="og:image" content="https://mahimashah.xyz/assets/social/a2ventures.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A2Ventures · Interaction Design — Mahima Shah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A2Ventures · Interaction Design — Mahima Shah">
+  <meta name="twitter:description" content="Follow the research, storyboards and usability tests behind a student prototype for exploring Ann Arbor through weekly recommendations and rewards.">
+  <meta name="twitter:image" content="https://mahimashah.xyz/assets/social/a2ventures.jpg">
+  <meta name="twitter:image:alt" content="A2Ventures · Interaction Design — Mahima Shah">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    /* ── TOKENS - identical to home page ── */
-    :root {
-      --bg:          #f5f5f7;
-      --bg-card:     rgba(255,255,255,0.68);
-      --bg-nav:      rgba(245,245,247,0.75);
-      --bg-tint:     rgba(123,45,62,0.04);
-      --border:      rgba(0,0,0,0.08);
-      --text:        #1d1d1f;
-      --text-2:      #515154;
-      --text-3:      #86868b;
-      --accent:      #7B2D3E;
-      --accent-hi:   #93394C;
-      --accent-dim:  rgba(123,45,62,0.1);
-      --accent-tag:  rgba(123,45,62,0.15);
-      --shadow-sm:   0 2px 16px rgba(0,0,0,0.06);
-      --shadow-md:   0 4px 32px rgba(0,0,0,0.09);
-      --shadow-lg:   0 20px 60px rgba(0,0,0,0.11);
-      --blur:        blur(24px);
-      --radius:      18px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:          #000000;
-        --bg-card:     rgba(28,28,30,0.82);
-        --bg-nav:      rgba(0,0,0,0.75);
-        --bg-tint:     rgba(184,83,104,0.05);
-        --border:      rgba(255,255,255,0.1);
-        --text:        #f5f5f7;
-        --text-2:      #a1a1a6;
-        --text-3:      #636366;
-        --accent:      #B85368;
-        --accent-hi:   #C96479;
-        --accent-dim:  rgba(184,83,104,0.13);
-        --accent-tag:  rgba(184,83,104,0.2);
-        --shadow-sm:   0 2px 16px rgba(0,0,0,0.35);
-        --shadow-md:   0 4px 32px rgba(0,0,0,0.45);
-        --shadow-lg:   0 20px 60px rgba(0,0,0,0.65);
-      }
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 800;
-      height: 52px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 44px;
-      background: var(--bg-nav);
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-      border-bottom: 1px solid var(--border);
-    }
-    @media (max-width:600px) { nav { padding: 0 22px; } }
-    .nav-name {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.05rem; font-weight: 500;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-    .nav-links a {
-      font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em;
-      color: var(--text-3); text-decoration: none;
-      position: relative; transition: color 0.2s;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -2px; left: 0;
-      width: 0; height: 1px; background: var(--accent);
-      transition: width 0.25s cubic-bezier(0.16,1,0.3,1);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-back {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em;
-      color: var(--text-3); text-decoration: none; transition: color 0.2s;
-    }
-    .nav-back:hover { color: var(--accent); }
-    .nav-back svg { transition: transform 0.2s; }
-    .nav-back:hover svg { transform: translateX(-3px); }
-    @media (max-width:600px) { .nav-links { gap: 16px; } }
-
-    /* ── LAYOUT ── */
-    .page { padding-top: 52px; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
-    .container-wide { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-    /* ── HERO ── */
-    .cs-hero {
-      padding: 80px 40px 72px;
-      border-bottom: 1px solid var(--border);
-      position: relative; overflow: hidden;
-    }
-    .cs-hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 70% 50%, var(--accent-dim), transparent 65%);
-      pointer-events: none;
-    }
-    .cs-hero-inner {
-      max-width: 1100px; margin: 0 auto;
-      position: relative; z-index: 1;
-    }
-    .cs-tag {
-      display: inline-block;
-      font-size: 0.64rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-tag);
-      padding: 4px 12px; border-radius: 100px; margin-bottom: 20px;
-    }
-    .cs-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 600; line-height: 1.0; letter-spacing: -0.02em;
-      color: var(--text); margin-bottom: 20px;
-    }
-    .cs-title .tw-cursor { display:inline-block; width:3px; height:0.72em; margin-left:4px; background:var(--accent); vertical-align:-0.05em; animation:tw-blink 0.9s step-end infinite; }
-    .cs-title .tw-cursor.tw-cursor-fade { animation:none; opacity:0; transition:opacity 0.6s ease; }
-    @keyframes tw-blink { 50% { opacity:0; } }
-    .cs-subtitle {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--text-2); line-height: 1.7; max-width: 580px;
-      margin-bottom: 0;
-    }
-
-    /* Meta row */
-    .cs-meta {
-      display: flex; flex-wrap: wrap; gap: 32px;
-      padding-top: 36px; border-top: 1px solid var(--border);
-      margin-top: 36px;
-    }
-    .cs-meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .cs-meta-label {
-      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--text-3);
-    }
-    .cs-meta-value {
-      font-size: 0.88rem; font-weight: 400; color: var(--text);
-    }
-
-    /* Prototype link button */
-    .proto-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff;
-      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
-      text-decoration: none; padding: 10px 20px; border-radius: 100px;
-      transition: background 0.2s, transform 0.2s;
-      margin-top: 28px;
-    }
-    .proto-btn:hover { background: var(--accent-hi); transform: translateY(-1px); }
-
-    /* ── SECTION BASE ── */
-    .cs-section { padding: 80px 40px; border-bottom: 1px solid var(--border); }
-    .cs-section:last-of-type { border-bottom: none; }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 12px;
-    }
-    .section-num {
-      font-size: 0.62rem; font-weight: 400; letter-spacing: 0.1em;
-      color: var(--text-3); margin-right: 10px;
-    }
-    .section-heading {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 500; line-height: 1.12; letter-spacing: -0.015em;
-      color: var(--text); margin-bottom: 24px;
-    }
-    .section-heading em { font-style: italic; color: var(--accent); }
-    .body-text {
-      font-size: 1rem; color: var(--text-2); line-height: 1.82; max-width: 640px;
-    }
-    .body-text + .body-text { margin-top: 14px; }
-
-    /* ── STAT STRIP ── */
-    .stat-strip {
-      display: flex; flex-wrap: wrap; gap: 2px;
-      margin: 40px 0;
-    }
-    .stat-card {
-      flex: 1; min-width: 140px;
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px 22px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .stat-val {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 2.2rem; font-weight: 500; color: var(--accent);
-      line-height: 1; display: block; margin-bottom: 6px;
-    }
-    .stat-desc {
-      font-size: 0.8rem; font-weight: 400; color: var(--text-3);
-      line-height: 1.4;
-    }
-
-    /* ── NEED / BREAKPOINT CARDS ── */
-    .cards-2col {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; margin-top: 36px;
-    }
-    @media (max-width:640px) { .cards-2col { grid-template-columns: 1fr; } }
-    .insight-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px 26px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .insight-card-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--accent-dim); border: 1px solid var(--accent-tag);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px;
-    }
-    .insight-card-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.15rem; font-weight: 500;
-      color: var(--text); margin-bottom: 8px; line-height: 1.2;
-    }
-    .insight-card-body {
-      font-size: 0.88rem; color: var(--text-2); line-height: 1.72;
-    }
-
-    /* ── QUOTE PULL ── */
-    .pull-quote {
-      margin: 40px 0;
-      padding: 28px 32px;
-      border-left: 3px solid var(--accent);
-      background: var(--bg-tint);
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .pull-quote p {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-style: italic; font-size: 1.15rem;
-      color: var(--text); line-height: 1.6; margin-bottom: 8px;
-    }
-    .pull-quote cite {
-      font-size: 0.75rem; font-weight: 400; letter-spacing: 0.06em;
-      color: var(--text-3); font-style: normal;
-    }
-
-    /* ── PROCESS STEPS ── */
-    .process-steps {
-      display: flex; flex-direction: column; gap: 2px;
-      margin-top: 36px;
-    }
-    .process-step {
-      display: grid; grid-template-columns: 48px 1fr;
-      gap: 20px; align-items: start;
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 32px 32px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .step-num {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.6rem; font-weight: 500;
-      color: var(--accent); line-height: 1;
-      padding-top: 2px;
-    }
-    .step-content {}
-    .step-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.05rem; font-weight: 500;
-      color: var(--text); margin-bottom: 6px;
-    }
-    .step-body {
-      font-size: 0.88rem; color: var(--text-2); line-height: 1.72;
-    }
-
-    /* ── FINDINGS ── */
-    .findings-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; margin-top: 36px;
-    }
-    @media (max-width:640px) { .findings-grid { grid-template-columns: 1fr; } }
-    .finding-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px 22px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .finding-type {
-      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.16em;
-      text-transform: uppercase; margin-bottom: 10px; display: block;
-    }
-    .finding-type.positive { color: #4caf7d; }
-    .finding-type.negative { color: var(--accent); }
-    .finding-title {
-      font-size: 0.9rem; font-weight: 500; color: var(--text);
-      margin-bottom: 6px; line-height: 1.3;
-    }
-    .finding-body {
-      font-size: 0.82rem; color: var(--text-2); line-height: 1.7;
-    }
-
-    /* ── ITERATION STRIP ── */
-    .iteration-list {
-      display: flex; flex-direction: column; gap: 2px; margin-top: 36px;
-    }
-    .iteration-item {
-      display: flex; align-items: flex-start; gap: 18px;
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px 32px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .iter-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent); flex-shrink: 0; margin-top: 6px;
-    }
-    .iter-text { font-size: 0.9rem; color: var(--text-2); line-height: 1.72; }
-    .iter-text strong { color: var(--text); font-weight: 500; }
-
-    /* ── REFLECTION ── */
-    .reflection-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px; margin-top: 36px;
-    }
-    @media (max-width:720px) { .reflection-grid { grid-template-columns: 1fr; } }
-    .reflect-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 26px 22px;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .reflect-icon {
-      font-size: 1.2rem; margin-bottom: 12px; display: block;
-    }
-    .reflect-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1rem; font-weight: 500; color: var(--text);
-      margin-bottom: 8px;
-    }
-    .reflect-body {
-      font-size: 0.84rem; color: var(--text-2); line-height: 1.7;
-    }
-
-    /* ── NEXT PROJECT ── */
-    .next-project {
-      padding: 72px 40px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    .next-label {
-      font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--text-3); margin-bottom: 12px;
-    }
-    .next-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 500; color: var(--text); margin-bottom: 24px;
-    }
-    .next-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.82rem; font-weight: 400; color: var(--text);
-      text-decoration: none; transition: gap 0.25s;
-    }
-    .next-link:hover { gap: 14px; }
-    .next-link-arrow {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.25s;
-    }
-    .next-link:hover .next-link-arrow { transform: scale(1.1); }
-
-    /* ── REVEAL ── */
-    .reveal { opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
-    .delay-1 { transition-delay: 0.08s; }
-    .delay-2 { transition-delay: 0.18s; }
-    .delay-3 { transition-delay: 0.28s; }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 48px 40px 36px; text-align: center; }
-    .foot-inner { max-width: 1100px; margin: 0 auto; }
-    .foot-name { font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;font-weight:500;color:var(--text);margin-bottom:4px; }
-    .foot-sub { font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:300;font-size:0.9rem;color:var(--text-3);margin-bottom:24px; }
-    .foot-links { display:flex;gap:28px;justify-content:center;list-style:none;flex-wrap:wrap;margin-bottom:20px; }
-    .foot-links a { font-size:0.78rem;font-weight:400;letter-spacing:0.04em;color:var(--text-2);text-decoration:none;transition:color 0.2s; }
-    .foot-links a:hover { color:var(--accent); }
-    .foot-copy { font-size:0.64rem;color:var(--text-3);letter-spacing:0.06em; }
-      /* cursor dot */
-    #cdot {
-      display: none;
-      position: fixed;
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 1.5px solid transparent;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      transform: translate(-50%, -50%);
-      transition: width 0.18s ease, height 0.18s ease, opacity 0.15s ease, background 0.18s ease, border-color 0.18s ease;
-      will-change: left, top;
-    }
-    @media (pointer: fine) {
-      #cdot { display: block; }
-    }
-    body.has-cursor { cursor: none; }
-    body.has-cursor a,
-    body.has-cursor button,
-    body.has-cursor .card,
-    body.has-cursor .pill { cursor: none; }
-    #cdot.expand { width: 34px; height: 34px; background: transparent; border-color: var(--accent); opacity: 0.9; }
-
-    /* ── Accessibility & motion polish ── */
-    a, button { -webkit-tap-highlight-color: transparent; }
-    a:focus-visible, button:focus-visible, .card:focus-visible,
-    .pill:focus-visible, .exp-tab:focus-visible, .flip-btn:focus-visible,
-    .flip-dot:focus-visible, .project-tile:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      html { scroll-behavior: auto !important; }
-    }
-  </style>
+  <script src="js/site.js"></script>
+  <link rel="stylesheet" href="css/foundation.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script defer src="js/case-study.js"></script>
+  <link rel="stylesheet" href="css/a2ventures.css">
+  <script defer src="js/a2ventures.js"></script>
+  <link rel="stylesheet" href="css/case-header.css">
 </head>
-<body>
-<div id="cdot"></div>
-<div class="page">
-
-  <!-- NAV -->
-  <nav>
-    <a href="index.html" class="nav-back">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Back
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <header class="cs-hero">
-    <div class="cs-hero-inner">
-      <span class="cs-tag">UX / Product Design</span>
-      <h1 class="cs-title">A2Ventures</h1>
-      <p class="cs-subtitle">A mobile app that motivates University of Michigan students to explore Ann Arbor through a weekly curated location, a points-based rewards system, and social coordination tools.</p>
-      <a href="https://www.figma.com/proto/Aamadz1WADkBS1KoQncmNy/A2Ventures-Hi-Fi?page-id=0%3A1&node-id=2-2&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1" target="_blank" rel="noopener" class="proto-btn">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        View Figma Prototype
-      </a>
-      <div class="cs-meta">
-        <div class="cs-meta-item">
-          <span class="cs-meta-label">Role</span>
-          <span class="cs-meta-value">UX Designer &amp; Researcher</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-label">Team</span>
-          <span class="cs-meta-value">4 designers</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-label">Timeline</span>
-          <span class="cs-meta-value">Sep to Dec 2025</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-label">Tools</span>
-          <span class="cs-meta-value">Figma, Miro</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-label">Methods</span>
-          <span class="cs-meta-value">Interviews, Speed Dating, UFTs, Affinity Diagrams</span>
-        </div>
+<body id="top">
+<main class="case-study wrap ventures">
+  <header class="project">
+    <div class="case-intro">
+      <h1>A2Ventures</h1>
+      <p class="tagline">Helping students discover more of Ann Arbor.</p>
+      <p class="description">I worked with three teammates to understand how Michigan students chose where to go. We compared eight storyboards and designed a Figma prototype that suggested one place each week and offered points for visiting.</p>
+      <div class="resources"><a href="https://github.com/mahima-shah/eecs493-a2ventures">GitHub ↗</a> <small>Access may be restricted</small>
+        <a href="https://www.figma.com/proto/Aamadz1WADkBS1KoQncmNy/A2Ventures-Hi-Fi">Figma ↗</a> <small>May require sign-in</small>
       </div>
     </div>
+    <figure>
+      <div class="screens"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/23.webp" alt="Location of the Week with Social and Chill tags"></button><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/25.webp" alt="Visit confirmation with date, purpose and time"></button><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/42.webp" alt="Visit Planned with a shortcut to QR Code Collection"></button></div>
+      <figcaption>Discovery, planning and a saved visit. Screens recovered from our original Figma prototype.</figcaption>
+    </figure>
+    <dl class="case-meta">
+      <div><dt>Role</dt><dd>UX Researcher &amp; Product Designer</dd></div>
+      <div><dt>Context</dt><dd>University of Michigan</dd></div>
+      <div><dt>Team</dt><dd>4 people</dd></div>
+      <div><dt>Timeline</dt><dd>Fall 2025</dd></div>
+      <div><dt>Technologies</dt><dd>Figma</dd></div>
+      <div><dt>Status</dt><dd>Completed, user-tested prototype</dd></div>
+    </dl>
+    <dl class="metrics">
+      <div><dt>334</dt><dd>Research notes</dd></div>
+      <div><dt>82</dt><dd>Ideas</dd></div>
+      <div><dt>8</dt><dd>Storyboards</dd></div>
+      <div><dt>7</dt><dd>Documented revisions</dd></div>
+    </dl>
   </header>
+  <aside class="case-sidebar">
+    <a href="work.html">← Back to all projects</a>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      <div class="case-index"></div>
+      <select aria-label="On this page"></select>
+    </nav>
+  </aside>
 
-  <!-- 01 OVERVIEW -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">01</span>Overview</span>
-      <h2 class="section-heading reveal reveal-up delay-1">The problem, <em>and the opportunity.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">University of Michigan students consistently underexplore Ann Arbor. Not because they lack curiosity, but because the friction of planning, finding reliable information, and coordinating with friends makes trying something new feel harder than it's worth.</p>
-      <p class="body-text reveal reveal-up delay-3">A2Ventures addresses this directly: a mobile app that surfaces one curated location each week, rewards students for visiting, and makes group coordination effortless. The goal was to reduce the cost of exploration without reducing the reward.</p>
-
-      <div class="stat-strip reveal reveal-up delay-1">
-        <div class="stat-card">
-          <span class="stat-val">15</span>
-          <span class="stat-desc">in-depth interviews conducted across diverse majors and living situations</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-val">80+</span>
-          <span class="stat-desc">ideas generated during IDEO ideation, narrowed to 8 for speed dating</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-val">4</span>
-          <span class="stat-desc">rounds of user testing across milestones with think-aloud protocols</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-val">100%</span>
-          <span class="stat-desc">of test users successfully completed both primary tasks in final prototype</span>
-        </div>
-      </div>
+  <div class="case-content">
+    <div class="reading-modes" role="group" aria-label="Reading mode">
+      <button type="button" aria-controls="summary" aria-pressed="true">TL;DR · 1 min</button>
+      <button type="button" aria-controls="deep-dive" aria-pressed="false">Deep dive</button>
     </div>
-  </section>
 
-  <!-- 02 RESEARCH -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">02</span>Research</span>
-      <h2 class="section-heading reveal reveal-up delay-1">Understanding how students <em>actually</em> explore.</h2>
-      <p class="body-text reveal reveal-up delay-2">We conducted 15 semi-structured interviews in September 2025, each lasting 20 to 35 minutes. Participants were University of Michigan students across diverse years, majors, hometowns, and living situations, from first-year dorm residents to seniors in off-campus apartments.</p>
-      <p class="body-text reveal reveal-up delay-3">We asked about motivation, barriers, information-finding habits, transportation, social dynamics, and what would make exploration feel more worthwhile. From there, we synthesised findings into an affinity diagram to identify patterns.</p>
-
-      <div class="pull-quote reveal reveal-up delay-1">
-        <p>"I only have a certain amount of free time and want to use it wisely."</p>
-        <cite>Interview participant, Junior</cite>
-      </div>
-
-      <div class="pull-quote reveal reveal-up delay-1">
-        <p>"I'm more likely to check out a spot if I'm already nearby than if I have to make a plan for it."</p>
-        <cite>Interview participant, Senior</cite>
-      </div>
-
-      <p class="body-text reveal reveal-up delay-2" style="margin-top: 32px;">Two clear themes surfaced repeatedly: motivation was tied to social context, and the barrier to exploring wasn't lack of interest. It was the perceived cost in time, money, and effort. Students weren't incurious. They were rationally cautious with limited resources.</p>
-    </div>
-  </section>
-
-  <!-- 03 DEFINE -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">03</span>Define</span>
-      <h2 class="section-heading reveal reveal-up delay-1">Two needs. <em>Two breakpoints.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">After synthesising our interview data into an affinity diagram, we identified two core user needs and two major breakpoints that shaped every design decision that followed.</p>
-
-      <div class="cards-2col" style="margin-top: 32px;">
-        <div class="insight-card reveal reveal-up delay-1">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 2C8 2 3 5.5 3 9.5C3 12.5 5.24 14 8 14C10.76 14 13 12.5 13 9.5C13 5.5 8 2 8 2Z" stroke="var(--accent)" stroke-width="1.2"/>
-              <circle cx="8" cy="9.5" r="2" fill="var(--accent)" opacity="0.6"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">Need 1: Motivation without friends</h3>
-          <p class="insight-card-body">Students need a way to stay motivated and feel supported even when they cannot coordinate with friends. Exploration was deeply tied to social context. If friends weren't available or interested, exploration didn't happen.</p>
+    <article id="summary" aria-label="TL;DR">
+      <section id="overview" tabindex="-1">
+        <h2>Choosing somewhere new</h2>
+        <p>Students heard about events through different channels, sometimes too late to go. Even an interesting place could feel like a gamble once they factored in travel, cost and whether friends were free.</p>
+        <p>We grouped interview notes by theme and drew eight possible ways to help. In concept interviews, all four students liked tangible rewards. Three disliked unlocking stories. We paired a weekly suggestion with points students could exchange for discounts.</p>
+      </section>
+      <section id="saving" tabindex="-1">
+        <h2>Planning today for a later visit</h2>
+        <p>Our first prototype showed a QR code as soon as someone confirmed a plan. A student planning on Monday for Saturday would have to keep the screen open or start over. We changed what happened after confirmation.</p>
+        <div class="comparison">
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/41.webp" alt="Earlier Earn Points screen reporting a completed visit"></button><figcaption><strong>Earlier · points awarded</strong>After a simulated scan, the flow ended here. There was no way to save a code for a future visit.</figcaption></figure>
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/42.webp" alt="Visit Planned with a shortcut to QR Code Collection"></button><figcaption><strong>Revised · visit saved</strong>Confirmation now saves the code. Students can return to the collection when they arrive.</figcaption></figure>
         </div>
-        <div class="insight-card reveal reveal-up delay-2">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="8" cy="8" r="6" stroke="var(--accent)" stroke-width="1.2"/>
-              <path d="M8 5v3.5l2.5 1.5" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">Need 2: Confident, low-cost discovery</h3>
-          <p class="insight-card-body">Students need to discover affordable, enjoyable, accessible places that match their schedules and budgets so they can explore confidently without worrying about wasted time or money.</p>
+        <p>Later testing uncovered another problem. Students could confuse the code for earning points with the one for spending them.</p>
+      </section>
+      <section id="takeaway" tabindex="-1">
+        <h2>What I learned</h2>
+        <p>I helped research, design and test the prototype. Following a visit from planning to checkout showed me why a test needs to include the time between those steps. I’d ask students to come back later and find the right code without a prompt.</p>
+      </section>
+    </article>
+    <article id="deep-dive" aria-label="Deep dive" hidden>
+      <section id="students" tabindex="-1">
+        <h2>Understanding students</h2>
+        <p>We wanted to help Michigan students try unfamiliar places in Ann Arbor, even when their friends were busy. In interviews, students described both how they heard about places and how they decided whether a trip was worth the effort.</p>
+        <p>I helped group our observations into an affinity map. We organized 334 research notes under four themes. Several notes could come from the same interview.</p>
+        <div class="research">
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/map.webp" alt="Redacted affinity map with four green themes above grouped findings"></button><figcaption>Original affinity map with participant codes, identifying details and author labels removed. Open and zoom in to read the observations.</figcaption></figure>
+          <dl>
+            <div><dt>Places and experiences</dt><dd>Students weighed familiar options against the uncertainty of trying somewhere new.</dd></div>
+            <div><dt>Information sources and formats</dt><dd>Details were scattered across channels. An event could be over by the time someone heard about it.</dd></div>
+            <div><dt>Motivations</dt><dd>Going with friends made an unfamiliar destination easier to choose.</dd></div>
+            <div><dt>Barriers</dt><dd>Parking, transportation and time mattered alongside the cost of the activity itself.</dd></div>
+          </dl>
         </div>
-        <div class="insight-card reveal reveal-up delay-1">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M8 3l5 5-5 5" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      </section>
+      <section id="alternatives" tabindex="-1">
+        <h2>Exploring alternatives</h2>
+        <p>We brainstormed 82 ideas and drew eight as short stories. Each put a student in a specific situation so we could ask where the idea would help and what might put them off.</p>
+        <div class="exhibit">
+          <div class="choices" role="group" aria-label="Concept">
+            <button aria-controls="concept-1" aria-pressed="false">Carpool</button>
+            <button aria-controls="concept-2" aria-pressed="false">Stories</button>
+            <button aria-controls="concept-3" aria-pressed="false">Weekly pick</button>
+            <button aria-controls="concept-4" aria-pressed="false">Forum</button>
+            <button aria-controls="concept-5" aria-pressed="false">Shared schedules</button>
+            <button aria-controls="concept-6" aria-pressed="false">Parking</button>
+            <button aria-controls="concept-7" aria-pressed="false" aria-label="Event flyers, illustrated by me" title="Illustrated by me">Event flyers <svg class="pencil" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14l1-4 9-9 3 3-9 9zM10 3l3 3"/></svg></button>
+            <button aria-controls="concept-8" aria-pressed="true" aria-label="Rewards, illustrated by me" title="Illustrated by me">Rewards <svg class="pencil" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14l1-4 9-9 3 3-9 9zM10 3l3 3"/></svg></button>
           </div>
-          <h3 class="insight-card-title">Breakpoint 1: Transportation barriers</h3>
-          <p class="insight-card-body">Students without cars relied on friends for rides. Distance significantly impacted willingness to explore. Students defaulted to walkable destinations and were far less likely to visit spots that required active planning to reach.</p>
-        </div>
-        <div class="insight-card reveal reveal-up delay-2">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <rect x="2" y="4" width="12" height="8" rx="1.5" stroke="var(--accent)" stroke-width="1.2"/>
-              <path d="M5 4V3M11 4V3" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M5 8h6" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
+          <div id="concept-1" class="panel" hidden>
+            <h3>Match students heading the same way to share a ride.</h3><p>Without a car, even a short trip could be hard to arrange.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-1.webp" alt="Carpool storyboard. Match students heading the same way to share a ride."></button><figcaption>Original storyboard 1 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
           </div>
-          <h3 class="insight-card-title">Breakpoint 2: Fragmented information</h3>
-          <p class="insight-card-body">Event and location information was scattered across social media, flyers, emails, and newsletters. Students often discovered opportunities after the fact, or couldn't tell from brief posts whether an event fit their interests or budget.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 IDEATION -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">04</span>Ideation</span>
-      <h2 class="section-heading reveal reveal-up delay-1">From 80 ideas <em>to 2.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">Using the IDEO ideation process, we generated over 80 concepts before filtering down to 8 storyboards for speed dating sessions. Each storyboard showed a problem, a proposed solution, and an outcome. We then ran 20-minute sessions with University of Michigan students to validate which ideas actually resonated.</p>
-
-      <div class="process-steps reveal reveal-up delay-1">
-        <div class="process-step">
-          <span class="step-num">✓</span>
-          <div class="step-content">
-            <h4 class="step-title">Rewards for visiting new places</h4>
-            <p class="step-body">All four speed dating participants responded positively. Even small, tangible incentives like discounts, points, and perks shifted the calculus of whether a new place was "worth it." This became the backbone of our final design.</p>
+          <div id="concept-2" class="panel" hidden>
+            <h3>Unlock a story by exploring a place on campus.</h3><p>A reason to visit might make an unfamiliar spot more appealing. Three of four students disliked this approach.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-2.webp" alt="Stories storyboard. Unlock a story by exploring a place on campus."></button><figcaption>Original storyboard 2 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-3" class="panel" hidden>
+            <h3>Suggest a place each week based on preferences.</h3><p>Students could miss good options across scattered sources. We kept the weekly pick and later dropped personalization.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-3.webp" alt="Weekly pick storyboard. Suggest a place each week based on preferences."></button><figcaption>Original storyboard 3 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-4" class="panel" hidden>
+            <h3>Let students share local experiences and recommendations.</h3><p>Peer advice could help someone decide where to go. Students questioned the need for another forum.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-4.webp" alt="Forum storyboard. Let students share local experiences and recommendations."></button><figcaption>Original storyboard 4 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-5" class="panel" hidden>
+            <h3>Compare calendars to find time to go together.</h3><p>Friends made trips appealing, but schedules could conflict. Students already had calendar tools.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-5.webp" alt="Shared schedules storyboard. Compare calendars to find time to go together."></button><figcaption>Original storyboard 5 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-6" class="panel" hidden>
+            <h3>Show parking options and estimated costs before departure.</h3><p>Uncertainty about where to park and what it would cost could discourage a trip.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-6.webp" alt="Parking storyboard. Show parking options and estimated costs before departure."></button><figcaption>Original storyboard 6 of 8 · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-7" class="panel" hidden>
+            <h3>Scan a flyer to see event details and add it to a calendar.</h3><p>Someone who noticed an event in passing could easily forget it.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-7.webp" alt="Event flyers storyboard. Scan a flyer to see event details and add it to a calendar."></button><figcaption>Original storyboard 7 of 8 · Illustrated by me · Select to enlarge the drawings and interview prompts.</figcaption></figure>
+          </div>
+          <div id="concept-8" class="panel">
+            <h3>Give students points for visiting new places and let them exchange points for discounts.</h3><p>Cost influenced the decision to go. All four students liked tangible rewards.</p>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/board-8.webp" alt="Rewards storyboard. Give students points for visiting new places and let them exchange points for discounts."></button><figcaption>Original storyboard 8 of 8 · Illustrated by me · Select to enlarge the drawings and interview prompts.</figcaption></figure>
           </div>
         </div>
-        <div class="process-step">
-          <span class="step-num">✓</span>
-          <div class="step-content">
-            <h4 class="step-title">Location of the Week</h4>
-            <p class="step-body">Consistently validated. Students liked having a single curated recommendation rather than an overwhelming list. It removed decision fatigue. The key ask was making it social, with a way to go with friends.</p>
+      </section>
+      <section id="direction" tabindex="-1">
+        <h2>Choosing a direction</h2>
+        <p>In separate 20-minute sessions, four Michigan students looked through the storyboards in sequence. We asked which situations felt familiar, how they reacted to each idea and what concerned them.</p>
+        <div class="evidence">
+          <p><strong>4 of 4</strong> liked the idea of tangible rewards for visiting places.</p>
+          <p><strong>3 of 4</strong> disliked unlocking stories, despite enthusiasm in class.</p>
+        </div>
+        <p>We used these four interviews to choose what to prototype. They can’t tell us how common either preference was across campus. We paired Location of the Week with rewards. One suggestion gave students a place to start, and a discount offered something useful in return. The design still left transportation up to them.</p>
+      </section>
+      <section id="experience" tabindex="-1">
+        <h2>Designing the experience</h2>
+        <p>We designed two related tasks in Figma. Students could plan a trip and earn points, then use those points toward a discount. These recovered screens show the intended interactions. We simulated scans. The venues shown were examples, and the prototype did not process real discounts.</p>
+        <div class="exhibit">
+          <div class="choices" role="group" aria-label="Journey">
+            <button aria-controls="journey-1" aria-pressed="true">Discover</button>
+            <button aria-controls="journey-2" aria-pressed="false">Browse</button>
+            <button aria-controls="journey-3" aria-pressed="false">Plan</button>
+            <button aria-controls="journey-4" aria-pressed="false">Save</button>
+            <button aria-controls="journey-5" aria-pressed="false">Earn</button>
+            <button aria-controls="journey-6" aria-pressed="false">Redeem</button>
+          </div>
+          <div id="journey-1" class="panel">
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/23.webp" alt="Location of the Week with Social and Chill tags"></button><div><span class="section-label">Step 1 of 6</span><h3>One featured place</h3><p>A short description, atmosphere tags and a points offer give students reasons to consider the weekly pick.</p></div></div>
+          </div>
+          <div id="journey-2" class="panel" hidden>
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/24.webp" alt="Alternative venues with descriptions and tags"></button><div><span class="section-label">Step 2 of 6</span><h3>Other places to try</h3><p>Students could compare venues and start a plan from a different listing if the featured place didn’t suit them.</p></div></div>
+          </div>
+          <div id="journey-3" class="panel" hidden>
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/25.webp" alt="Visit confirmation with date, purpose and time"></button><div><span class="section-label">Step 3 of 6</span><h3>Review the details</h3><p>The confirmation brings the place, date, activity and time together. Back lets the student correct the time.</p></div></div>
+          </div>
+          <div id="journey-4" class="panel" hidden>
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/30.webp" alt="Saved visit in QR Code Collection"></button><div><span class="section-label">Step 4 of 6</span><h3>Return on the day</h3><p>The collection keeps the planned visit available after the student leaves the confirmation screen.</p></div></div>
+          </div>
+          <div id="journey-5" class="panel" hidden>
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/19.webp" alt="Rewards History listing points earned by location"></button><div><span class="section-label">Step 5 of 6</span><h3>Check the credit</h3><p>A simulated visit adds points. The history shows which places contributed to the balance.</p></div></div>
+          </div>
+          <div id="journey-6" class="panel" hidden>
+            <div class="step"><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/28.webp" alt="Point Bank showing available and disabled reward options"></button><div><span class="section-label">Step 6 of 6</span><h3>Choose a discount</h3><p>The Point Bank lists redemption options. Students can check their balance before choosing where to spend points.</p></div></div>
           </div>
         </div>
-        <div class="process-step">
-          <span class="step-num">✗</span>
-          <div class="step-content">
-            <h4 class="step-title">Calendar integration &amp; forums</h4>
-            <p class="step-body">Participants didn't want another app when Google Calendar already existed. Student forums felt redundant given Reddit and existing social media. We deprioritised features that duplicated tools students already used daily.</p>
+      </section>
+      <section id="iteration" tabindex="-1">
+        <h2>Testing and iteration</h2>
+        <p>We asked students to think aloud while planning a visit and redeeming a discount. We gave them goals and kept our step-by-step checklist for observation. Hearing what they expected helped us recognize when a screen asked for information they didn’t know how to use.</p>
+        <p>We documented seven revisions after testing and feedback from our instructor and peers. We classified three as improvements, three as expansions and one as a new feature. We didn’t measure a separate usability gain for each change.</p>
+        <div class="exhibit">
+          <div class="choices" role="group" aria-label="Comparison">
+            <button aria-controls="comparison-1" aria-pressed="true">Saved visits</button>
+            <button aria-controls="comparison-2" aria-pressed="false">Location tags</button>
+            <button aria-controls="comparison-3" aria-pressed="false">Redemption</button>
+          </div>
+          <div id="comparison-1" class="panel">
+            <h3>Planning ahead required a way back</h3>
+            <p>Confirmation immediately displayed a QR code. Someone planning days ahead had to leave the screen open or repeat the task at the venue. We separated saving a plan from earning points.</p>
+        <div class="comparison">
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/41.webp" alt="Earlier Earn Points screen reporting a completed visit"></button><figcaption><strong>Earlier · points awarded</strong>After a simulated scan, the flow ended here. There was no way to save a code for a future visit.</figcaption></figure>
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/42.webp" alt="Visit Planned with a shortcut to QR Code Collection"></button><figcaption><strong>Revised · visit saved</strong>Confirmation now saves the code. Students can return to the collection when they arrive.</figcaption></figure>
+        </div>
+            <p>We added retrieval to the next test. Students could confuse a code for earning points with a code for redeeming them. One example also showed different times in the plan and collection.</p>
+          </div>
+          <div id="comparison-2" class="panel" hidden>
+            <h3>Describing the place instead of asking for a mood</h3>
+            <p>Students found the options overlapping. Were they describing themselves or the place? Once we dropped personalized suggestions, the answer no longer affected the recommendation.</p>
+        <div class="comparison">
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/22.webp" alt="Checkboxes asking the student to choose a vibe"></button><figcaption><strong>Earlier · vague input</strong>Chill and Social could both fit the same visit.</figcaption></figure>
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/23.webp" alt="Location of the Week with Social and Chill tags"></button><figcaption><strong>Revised · venue tags</strong>Both descriptions now appear together on the card.</figcaption></figure>
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/27.webp" alt="Time selection in place of the vibe question"></button><figcaption><strong>Revised · planning</strong>The same step now asks when to go.</figcaption></figure>
+        </div>
+            <p>We also fixed Back so students could edit the time directly from confirmation. In later testing, the picker arrows still worked differently from what a student expected on iOS.</p>
+          </div>
+          <div id="comparison-3" class="panel" hidden>
+            <h3>Explaining what happens at checkout</h3>
+            <p>We expanded the redemption flow to handle insufficient points, explain who scans the code and let students review earlier visits.</p>
+        <div class="comparison">
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/28.webp" alt="Point Bank showing available and disabled reward options"></button><figcaption><strong>Before checkout</strong>A disabled choice shows when the balance is too low.</figcaption></figure>
+          <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/33.webp" alt="Instructions for presenting a redemption code to a cashier"></button><figcaption><strong>At the counter</strong>Instructions explain which code to present to the cashier.</figcaption></figure>
+        </div>
+            <figure><button type="button" class="expand" aria-haspopup="dialog"><img src="assets/projects/a2ventures/43.webp" alt="Redemption confirmation, transaction history and updated Point Bank"></button><figcaption>After redemption · Confirmation, transaction history and the updated balance in the revised prototype.</figcaption></figure>
+            <p>Confirmation helped students recognize that redemption had worked. They found the history useful once they reached it, but the Point Bank label gave little indication that transactions were inside.</p>
           </div>
         </div>
-        <div class="process-step">
-          <span class="step-num">~</span>
-          <div class="step-content">
-            <h4 class="step-title">Gamified unlockable stories</h4>
-            <p class="step-body">Mixed feedback. In-class participants were more receptive; speed dating participants were not. The narrative element felt low-value compared to tangible rewards. We kept the gamification logic but stripped the storytelling layer.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="body-text reveal reveal-up delay-2" style="margin-top: 32px;">The final direction combined Location of the Week with a rewards system, tying a curated weekly recommendation to real, redeemable incentives at partner stores, with social coordination built in to address the friends barrier directly.</p>
-    </div>
-  </section>
-
-  <!-- 05 DESIGN -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">05</span>Design</span>
-      <h2 class="section-heading reveal reveal-up delay-1">The solution: <em>explore, earn, redeem.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">A2Ventures is built around two primary flows: planning a visit to the Location of the Week to earn points, and redeeming those points at partner stores for real discounts. The design prioritises clarity, low friction, and tangible value at every step.</p>
-
-      <div class="cards-2col" style="margin-top: 36px;">
-        <div class="insight-card reveal reveal-up delay-1">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 2C8 2 3 5.5 3 9.5C3 12.5 5.24 14 8 14C10.76 14 13 12.5 13 9.5C13 5.5 8 2 8 2Z" stroke="var(--accent)" stroke-width="1.2"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">Location of the Week</h3>
-          <p class="insight-card-body">A single curated spot on the home screen each week, tagged with vibe indicators (Chill, Social, Lively, Cozy) so students know what to expect before committing. Planning a visit earns 100 points.</p>
-        </div>
-        <div class="insight-card reveal reveal-up delay-2">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <rect x="3" y="3" width="10" height="10" rx="2" stroke="var(--accent)" stroke-width="1.2"/>
-              <path d="M6 8h4M8 6v4" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">Points &amp; Rewards</h3>
-          <p class="insight-card-body">Visit the Location of the Week and earn 100 points redeemable at partner stores including M-36 and Rock Paper Scissors. Partner store visits earn 20 points. Points stack in a Point Bank with full history.</p>
-        </div>
-        <div class="insight-card reveal reveal-up delay-1">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <rect x="3" y="2" width="10" height="12" rx="1.5" stroke="var(--accent)" stroke-width="1.2"/>
-              <path d="M6 6h4M6 9h4" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">QR Code Collection</h3>
-          <p class="insight-card-body">After planning a visit, users receive a QR code saved to their collection, accessible any time. An info overlay explains exactly how to use it, addressing instructor feedback about clarity for first-time users.</p>
-        </div>
-        <div class="insight-card reveal reveal-up delay-2">
-          <div class="insight-card-icon">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="5" cy="8" r="2.5" stroke="var(--accent)" stroke-width="1.2"/>
-              <circle cx="11" cy="8" r="2.5" stroke="var(--accent)" stroke-width="1.2"/>
-              <path d="M7.5 8h1" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 class="insight-card-title">Location History</h3>
-          <p class="insight-card-body">A profile-level log of every place visited, with points earned or redeemed per visit. Introduced in the final milestone to support recognition, continuity, and a sense of personal exploration history.</p>
-        </div>
-      </div>
-
-      <div style="margin-top: 40px; text-align: center;">
-        <a href="https://www.figma.com/proto/Aamadz1WADkBS1KoQncmNy/A2Ventures-Hi-Fi?page-id=0%3A1&node-id=2-2&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1" target="_blank" rel="noopener" class="proto-btn reveal reveal-up">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Explore the Prototype
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 TESTING -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">06</span>Testing</span>
-      <h2 class="section-heading reveal reveal-up delay-1">What we found, <em>and what we fixed.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">We ran think-aloud usability tests across multiple milestones, each testing two primary tasks: planning a visit to earn points, and redeeming those points at a partner store. By the final milestone, all participants successfully completed both tasks.</p>
-
-      <div class="findings-grid reveal reveal-up delay-1">
-        <div class="finding-card">
-          <span class="finding-type negative">Issue Found</span>
-          <h4 class="finding-title">Ambiguous vibe selector</h4>
-          <p class="finding-body">Users were unsure whether "vibe" referred to the place or their own mood. Abstract labels like "chill" and "lively" caused hesitation on first use. We relocated vibes to location cards so the app tells the user what to expect, rather than asking them to define it.</p>
-        </div>
-        <div class="finding-card">
-          <span class="finding-type negative">Issue Found</span>
-          <h4 class="finding-title">Back button skipped a step</h4>
-          <p class="finding-body">Tapping back on the Confirm Visit screen sent users to the home screen instead of the previous step. This violated user control and forced a full restart. Fixed so the back button moves exactly one frame back.</p>
-        </div>
-        <div class="finding-card">
-          <span class="finding-type negative">Issue Found</span>
-          <h4 class="finding-title">QR code confusion</h4>
-          <p class="finding-body">Visit QR codes and redemption QR codes looked identical, causing uncertainty about which to use and when. Added an info overlay explaining usage, with differentiated visual treatments planned for future iterations.</p>
-        </div>
-        <div class="finding-card">
-          <span class="finding-type negative">Issue Found</span>
-          <h4 class="finding-title">No way to save the QR code</h4>
-          <p class="finding-body">Users received a QR code immediately after confirming a visit, but had no way to access it later. We introduced a QR Code Collection accessible from the profile, so codes persist until used.</p>
-        </div>
-        <div class="finding-card">
-          <span class="finding-type positive">What Worked</span>
-          <h4 class="finding-title">Labels aided learnability</h4>
-          <p class="finding-body">Even users unfamiliar with "Location of the Week" understood it from the label and description on the home screen. Clear inline labelling reduced the need for onboarding and bridged the gulf of evaluation quickly.</p>
-        </div>
-        <div class="finding-card">
-          <span class="finding-type positive">What Worked</span>
-          <h4 class="finding-title">Multi-layer rewards confirmation</h4>
-          <p class="finding-body">After redemption, the app showed a confetti animation, an updated point balance, and a rewards history entry. Users explicitly noticed all three layers, citing them as confidence-building. Redundant feedback reduced doubt.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 ITERATIONS -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">07</span>Iterations</span>
-      <h2 class="section-heading reveal reveal-up delay-1">Changes made <em>across milestones.</em></h2>
-      <p class="body-text reveal reveal-up delay-2">Each round of testing produced concrete changes. Here are the major iterations from Milestone 3 to the final prototype.</p>
-
-      <div class="iteration-list reveal reveal-up delay-1">
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Moved vibe from user input to location tag.</strong> The vibe selector was removed from the planning flow. Instead, location cards now display vibe tags (Social, Chill, Lively, Cozy) so users understand the atmosphere before committing.</p>
-        </div>
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Fixed back button routing.</strong> The back button on Confirm Visit now returns users one frame back to time selection, not two frames back to the home screen. A small fix with significant impact on user control.</p>
-        </div>
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Added QR Code Collection.</strong> Users can now save QR codes and access them any time from their profile, solving the problem of codes being inaccessible after leaving the confirmation screen.</p>
-        </div>
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Expanded partner store flows.</strong> Added complete visit-planning flows for Pinball Pete's and Miss Kim's, making the Explore page functional rather than disabled. Partner visits earn 20 points.</p>
-        </div>
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Added Rock Paper Scissors redemption flow.</strong> Includes a redemption denial state so users can see what happens if they attempt to redeem more points than they have, adding robustness to the rewards system.</p>
-        </div>
-        <div class="iteration-item">
-          <div class="iter-dot"></div>
-          <p class="iter-text"><strong>Introduced Location History.</strong> A new profile feature showing every place visited, when, and how many points were earned or redeemed. Gives users a sense of their exploration over time.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 REFLECTION -->
-  <section class="cs-section">
-    <div class="container">
-      <span class="section-label reveal reveal-left"><span class="section-num">08</span>Reflection</span>
-      <h2 class="section-heading reveal reveal-up delay-1">What I took away <em>from this.</em></h2>
-
-      <div class="reflection-grid reveal reveal-up delay-1">
-        <div class="reflect-card">
-          <span class="reflect-icon">🔍</span>
-          <h4 class="reflect-title">Research shapes everything</h4>
-          <p class="reflect-body">Every major design decision traced back to something a user said in an interview. The discovery that motivation was social rather than individual completely changed how we framed the product. Without the research, we'd have built the wrong thing.</p>
-        </div>
-        <div class="reflect-card">
-          <span class="reflect-icon">⚡</span>
-          <h4 class="reflect-title">Small friction is real friction</h4>
-          <p class="reflect-body">A single confusing back button was enough to make a user restart an entire flow. This project reinforced that UX debt compounds quickly. The tiniest ambiguity in a high-frequency interaction is worth spending time on.</p>
-        </div>
-        <div class="reflect-card">
-          <span class="reflect-icon">🔄</span>
-          <h4 class="reflect-title">Iteration over perfection</h4>
-          <p class="reflect-body">The final prototype was meaningfully better than the first not because of clever initial design, but because of systematic testing and honest prioritisation of what to fix. The process was the work.</p>
-        </div>
-      </div>
-
-      <div class="pull-quote reveal reveal-up delay-2" style="margin-top: 40px;">
-        <p>"The solution meaningfully addresses the core user need of making Ann Arbor exploration more accessible and motivating. Students plan visits, earn points, and redeem rewards."</p>
-        <cite>Project analysis, Milestone 4</cite>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEXT PROJECT -->
-  <div class="next-project">
-    <p class="next-label reveal reveal-up">Next project</p>
-    <h2 class="next-title reveal reveal-up delay-1">VibeNote</h2>
-    <a href="vibenote.html" class="next-link reveal reveal-up delay-2">
-      View case study
-      <span class="next-link-arrow">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-          <path d="M2 6h8M6 2l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-    </a>
+      </section>
+      <section id="evaluation" tabindex="-1">
+        <h2>What the tests established</h2>
+        <p>The four concept interviews helped us choose a direction. We evaluated the interactive prototype separately.</p>
+        <h3>First walkthrough</h3>
+        <p>Two participants planned a visit and checked points. We also asked them to check history before and after exchanging 100 points for a $1 discount. Both completed the broad tasks, but one skipped the initial history check. Figma limited them to a fixed redemption amount.</p>
+        <h3>Later walkthrough</h3>
+        <p>We added the saved-code task and kept the history check. Alongside the code confusion, the word “Plan” was unclear and someone mistook a featured venue for an organized event. The final findings don’t establish how many people took part.</p>
+        <p>These sessions tell us what people understood on screen. We didn’t measure whether students visited more places or used discounts in real life.</p>
+      </section>
+      <section id="reflection" tabindex="-1">
+        <h2>My contribution and reflection</h2>
+        <p>I worked with my teammates on user research, affinity mapping, brainstorming and comparing concepts. I drew the Event Flyers and Rewards storyboards. After the concept interviews, our team combined the rewards idea with Location of the Week. I also helped design the Figma prototype, test it with students and revise the flows.</p>
+        <p>The classroom response to unlockable stories made the idea worth testing. The student interviews gave us a reason to leave it out. I learned to apply the same judgment to smaller decisions. Once we dropped personalization, it made little sense to keep asking students about their mood.</p>
+        <p>I’d test a delayed return next. After a few days, I’d ask students to find their visit, choose the right code and verify the transaction. I’d listen for the words they use for earning and spending points before revising the navigation labels.</p>
+      </section>
+    </article>
   </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="foot-inner">
-      <p class="foot-name">Mahima Shah</p>
-      <p class="foot-sub">always learning</p>
-      <ul class="foot-links">
-        <li><a href="mailto:mahima@mahimashah.xyz">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/shahmahima/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://x.com/mahimashahh" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://github.com/mahima-shah" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.youtube.com/@mahimashah" target="_blank" rel="noopener">YouTube</a></li>
-      </ul>
-      <p class="foot-copy">2025 Mahima Shah &nbsp;&middot;&nbsp; Designed with intention</p>
-    </div>
-  </footer>
-
-</div>
-<script>
-  // Scroll reveal
-  var revEls = document.querySelectorAll('.reveal');
-  revEls.forEach(function(el) {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-  });
-  requestAnimationFrame(function() {
-    requestAnimationFrame(function() {
-      revEls.forEach(function(el) {
-        el.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
-      });
-      if (!('IntersectionObserver' in window)) {
-        revEls.forEach(function(el) { el.style.opacity='1'; el.style.transform='none'; });
-        return;
-      }
-      var io = new IntersectionObserver(function(entries) {
-        entries.forEach(function(e) {
-          if (e.isIntersecting) {
-            e.target.style.opacity = '1';
-            e.target.style.transform = 'none';
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-      revEls.forEach(function(el) { io.observe(el); });
-    });
-  });
-
-  // Orange dot cursor
-  var dot = document.getElementById('cdot');
-  if (dot && window.matchMedia('(pointer: fine)').matches) {
-    var active = false;
-    document.addEventListener('mousemove', function(e) {
-      dot.style.left = e.clientX + 'px';
-      dot.style.top  = e.clientY + 'px';
-      if (!active) {
-        active = true;
-        dot.style.opacity = '1';
-        document.body.classList.add('has-cursor');
-      }
-    }, {passive:true});
-    document.querySelectorAll('a, button, .card, .pill').forEach(function(el) {
-      el.addEventListener('mouseenter', function() { dot.classList.add('expand'); });
-      el.addEventListener('mouseleave', function() { dot.classList.remove('expand'); });
-    });
-  }
-
-  // Typewriter heading reveal
-  (function(){
-    var el = document.querySelector('.cs-title');
-    if (!el) return;
-    var text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.innerHTML = '<span class="tw-text" aria-hidden="true"></span><span class="tw-cursor" aria-hidden="true"></span>';
-    var textSpan = el.querySelector('.tw-text');
-    var cursor = el.querySelector('.tw-cursor');
-    var started = false;
-    function type(){
-      if (started) return;
-      started = true;
-      var i = 0, speed = 46;
-      (function step(){
-        textSpan.textContent = text.slice(0, i);
-        i++;
-        if (i <= text.length) {
-          setTimeout(step, speed);
-        } else {
-          setTimeout(function(){ cursor.classList.add('tw-cursor-fade'); }, 850);
-        }
-      })();
-    }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { type(); io.unobserve(el); } });
-      }, {threshold:0.3});
-      io.observe(el);
-    } else {
-      textSpan.textContent = text;
-    }
-  })();
-</script>
+  <dialog aria-label="Expanded project image">
+    <div><button class="scale">Actual size</button><button class="zoom-in">Zoom in +</button><button class="close" autofocus>Close ×</button></div>
+    <div class="viewport" tabindex="0" role="region" aria-label="Image area. Use arrow keys to pan when enlarged."><img alt=""></div>
+  </dialog>
+</main>
+<footer id="contact" class="wrap"></footer>
 </body>
 </html>
